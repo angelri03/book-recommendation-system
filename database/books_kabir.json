@@ -1,0 +1,304 @@
+[
+  {
+    "book_id": "B021",
+    "title": "The Little Prince",
+    "authors": [
+      "Antoine de Saint-Exupéry"
+    ],
+    "genres": [
+      "Fiction",
+      "Philosophical"
+    ],
+    "interests": [
+      "Friendship",
+      "Imagination"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Beginner",
+    "length": "Short",
+    "age_suitability": "All ages",
+    "content_tags": [],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B022",
+    "title": "Animal Farm",
+    "authors": [
+      "George Orwell"
+    ],
+    "genres": [
+      "Political Fiction",
+      "Satire"
+    ],
+    "interests": [
+      "Politics",
+      "Society"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Short",
+    "age_suitability": "12+",
+    "content_tags": [
+      "Violence"
+    ],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B023",
+    "title": "The Hobbit",
+    "authors": [
+      "J. R. R. Tolkien"
+    ],
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "interests": [
+      "Friendship",
+      "Mythology"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Long",
+    "age_suitability": "12+",
+    "content_tags": [
+      "Violence"
+    ],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B024",
+    "title": "Pride and Prejudice",
+    "authors": [
+      "Jane Austen"
+    ],
+    "genres": [
+      "Classic",
+      "Romance"
+    ],
+    "interests": [
+      "Relationships",
+      "Society"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Long",
+    "age_suitability": "12+",
+    "content_tags": [],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B025",
+    "title": "The Alchemist",
+    "authors": [
+      "Paulo Coelho"
+    ],
+    "genres": [
+      "Fiction",
+      "Adventure"
+    ],
+    "interests": [
+      "Personal Growth",
+      "Purpose"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "Hindi"
+    ],
+    "reading_level": "Beginner",
+    "length": "Medium",
+    "age_suitability": "12+",
+    "content_tags": [],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B026",
+    "title": "Dune",
+    "authors": [
+      "Frank Herbert"
+    ],
+    "genres": [
+      "Science Fiction"
+    ],
+    "interests": [
+      "Politics",
+      "Ecology",
+      "Technology"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Advanced",
+    "length": "Long",
+    "age_suitability": "16+",
+    "content_tags": [
+      "Violence"
+    ],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B027",
+    "title": "The Martian",
+    "authors": [
+      "Andy Weir"
+    ],
+    "genres": [
+      "Science Fiction"
+    ],
+    "interests": [
+      "Science",
+      "Technology",
+      "Survival"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Long",
+    "age_suitability": "12+",
+    "content_tags": [
+      "StrongLanguage"
+    ],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B028",
+    "title": "Harry Potter and the Philosopher's Stone",
+    "authors": [
+      "J. K. Rowling"
+    ],
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "interests": [
+      "Magic",
+      "Friendship"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Beginner",
+    "length": "Long",
+    "age_suitability": "All ages",
+    "content_tags": [],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B029",
+    "title": "The Shining",
+    "authors": [
+      "Stephen King"
+    ],
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "interests": [
+      "Psychology",
+      "Suspense"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Advanced",
+    "length": "Long",
+    "age_suitability": "18+",
+    "content_tags": [
+      "Violence",
+      "Horror"
+    ],
+    "formats": [
+      "Print",
+      "Ebook"
+    ]
+  },
+  {
+    "book_id": "B030",
+    "title": "The Old Man and the Sea",
+    "authors": [
+      "Ernest Hemingway"
+    ],
+    "genres": [
+      "Literary Fiction",
+      "Classic"
+    ],
+    "interests": [
+      "Nature",
+      "Perseverance"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Short",
+    "age_suitability": "12+",
+    "content_tags": [
+      "Violence"
+    ],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  }
+]

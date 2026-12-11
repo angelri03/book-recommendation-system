@@ -1,0 +1,444 @@
+
+// BookWise - Person 2
+// Rules 13-24
+// IDP 3 model
+
+vocabulary V {
+    type User
+    type Book
+    type Language
+    type ReadingLevel
+    type LengthCategory
+    type Format
+    type AgeGroup
+    type AgeClass
+    type ContentTag
+
+    // Language constants
+    English : Language
+    French : Language
+    German : Language
+    Hindi : Language
+
+    // Reading level constants
+    Beginner : ReadingLevel
+    Intermediate : ReadingLevel
+    Advanced : ReadingLevel
+
+    // Length constants
+    Short : LengthCategory
+    Medium : LengthCategory
+    Long : LengthCategory
+
+    // Format constants
+    Print : Format
+    Ebook : Format
+    Audiobook : Format
+
+    // Age group constants
+    Under12 : AgeGroup
+    To15 : AgeGroup
+    To17 : AgeGroup
+    Adult18Plus : AgeGroup
+
+    // Age classification constants
+    AllAges : AgeClass
+    Age12Plus : AgeClass
+    Age16Plus : AgeClass
+    Age18Plus : AgeClass
+
+    // Content tag constants
+    Violence : ContentTag
+    StrongLanguage : ContentTag
+    Horror : ContentTag
+
+    // User preferences and book properties
+    PrefersLanguage(User, Language)
+    AvailableIn(Book, Language)
+
+    ReadingLevelOf(User, ReadingLevel)
+    BookLevel(Book, ReadingLevel)
+
+    PrefersLength(User, LengthCategory)
+    BookLength(Book, LengthCategory)
+
+    PrefersFormat(User, Format)
+    AvailableInFormat(Book, Format)
+
+    UserAgeGroup(User, AgeGroup)
+    BookAgeClass(Book, AgeClass)
+    AgeClassAllows(AgeClass, AgeGroup)
+
+    RejectsContent(User, ContentTag)
+    HasContentTag(Book, ContentTag)
+
+    // Derived suitability relations
+    LanguageMatch(User, Book)
+    LevelMatch(User, Book)
+    LengthMatch(User, Book)
+    FormatMatch(User, Book)
+    AgeSuitable(User, Book)
+    Excluded(User, Book)
+}
+
+
+structure S : V {
+
+    // Domain
+    User = {User1}
+
+    Book = {
+        B021; B022; B023; B024; B025;
+        B026; B027; B028; B029; B030
+    }
+
+    Language = {English; French; German; Hindi}
+
+    ReadingLevel = {
+        Beginner; Intermediate; Advanced
+    }
+
+    LengthCategory = {Short; Medium; Long}
+
+    Format = {Print; Ebook; Audiobook}
+
+    AgeGroup = {
+        Under12; To15; To17; Adult18Plus
+    }
+
+    AgeClass = {
+        AllAges; Age12Plus; Age16Plus; Age18Plus
+    }
+
+    ContentTag = {
+        Violence; StrongLanguage; Horror
+    }
+
+    // Constant interpretations
+    English = English
+    French = French
+    German = German
+    Hindi = Hindi
+
+    Beginner = Beginner
+    Intermediate = Intermediate
+    Advanced = Advanced
+
+    Short = Short
+    Medium = Medium
+    Long = Long
+
+    Print = Print
+    Ebook = Ebook
+    Audiobook = Audiobook
+
+    Under12 = Under12
+    To15 = To15
+    To17 = To17
+    Adult18Plus = Adult18Plus
+
+    AllAges = AllAges
+    Age12Plus = Age12Plus
+    Age16Plus = Age16Plus
+    Age18Plus = Age18Plus
+
+    Violence = Violence
+    StrongLanguage = StrongLanguage
+    Horror = Horror
+
+
+    // --------------------------------
+    // USER PROFILE
+    // --------------------------------
+
+    // Default profile.
+    // Replace these facts when testing other scenarios.
+
+    PrefersLanguage = {}
+
+    ReadingLevelOf = {}
+
+    PrefersLength = {}
+
+    PrefersFormat = {}
+
+    UserAgeGroup = {
+        (User1, Adult18Plus)
+    }
+
+    RejectsContent = {}
+
+
+    // --------------------------------
+    // RULES 13-14: LANGUAGE DATA
+    // --------------------------------
+
+    AvailableIn = {
+        (B021, English); (B021, French); (B021, German);
+        (B022, English); (B022, French); (B022, German);
+        (B023, English); (B023, French); (B023, German);
+        (B024, English); (B024, French); (B024, German);
+        (B025, English); (B025, French); (B025, Hindi);
+        (B026, English); (B026, French); (B026, German);
+        (B027, English); (B027, French); (B027, German);
+        (B028, English); (B028, French); (B028, German);
+        (B029, English); (B029, French); (B029, German);
+        (B030, English); (B030, French); (B030, German)
+    }
+
+
+    // --------------------------------
+    // RULES 15-17: READING LEVEL DATA
+    // --------------------------------
+
+    BookLevel = {
+        (B021, Beginner);
+        (B022, Intermediate);
+        (B023, Intermediate);
+        (B024, Intermediate);
+        (B025, Beginner);
+        (B026, Advanced);
+        (B027, Intermediate);
+        (B028, Beginner);
+        (B029, Advanced);
+        (B030, Intermediate)
+    }
+
+
+    // --------------------------------
+    // RULES 18-20: LENGTH DATA
+    // --------------------------------
+
+    BookLength = {
+        (B021, Short);
+        (B022, Short);
+        (B023, Long);
+        (B024, Long);
+        (B025, Medium);
+        (B026, Long);
+        (B027, Long);
+        (B028, Long);
+        (B029, Long);
+        (B030, Short)
+    }
+
+
+    // --------------------------------
+    // RULE 24: FORMAT DATA
+    // --------------------------------
+
+    AvailableInFormat = {
+        (B021, Print); (B021, Ebook); (B021, Audiobook);
+        (B022, Print); (B022, Ebook); (B022, Audiobook);
+        (B023, Print); (B023, Ebook); (B023, Audiobook);
+        (B024, Print); (B024, Ebook); (B024, Audiobook);
+        (B025, Print); (B025, Ebook); (B025, Audiobook);
+        (B026, Print); (B026, Ebook); (B026, Audiobook);
+        (B027, Print); (B027, Ebook); (B027, Audiobook);
+        (B028, Print); (B028, Ebook); (B028, Audiobook);
+        (B029, Print); (B029, Ebook);
+        (B030, Print); (B030, Ebook); (B030, Audiobook)
+    }
+
+
+    // --------------------------------
+    // RULES 21-22: AGE CLASSIFICATION
+    // --------------------------------
+
+    BookAgeClass = {
+        (B021, AllAges);
+        (B022, Age12Plus);
+        (B023, Age12Plus);
+        (B024, Age12Plus);
+        (B025, Age12Plus);
+        (B026, Age16Plus);
+        (B027, Age12Plus);
+        (B028, AllAges);
+        (B029, Age18Plus);
+        (B030, Age12Plus)
+    }
+
+    // Age compatibility table
+
+    AgeClassAllows = {
+        (AllAges, Under12);
+        (AllAges, To15);
+        (AllAges, To17);
+        (AllAges, Adult18Plus);
+
+        (Age12Plus, To15);
+        (Age12Plus, To17);
+        (Age12Plus, Adult18Plus);
+
+        (Age16Plus, To17);
+        (Age16Plus, Adult18Plus);
+
+        (Age18Plus, Adult18Plus)
+    }
+
+
+    // --------------------------------
+    // RULE 23: CONTENT TAG DATA
+    // --------------------------------
+
+    HasContentTag = {
+        (B022, Violence);
+        (B023, Violence);
+        (B026, Violence);
+        (B027, StrongLanguage);
+        (B029, Violence);
+        (B029, Horror);
+        (B030, Violence)
+    }
+}
+
+
+theory T : V {
+
+    // --------------------------------
+    // RULES 13-14: LANGUAGE MATCHING
+    // --------------------------------
+
+    !u b :
+        (?l : PrefersLanguage(u,l) & AvailableIn(b,l))
+        => LanguageMatch(u,b).
+
+    !u b :
+        LanguageMatch(u,b)
+        => (?l : PrefersLanguage(u,l) & AvailableIn(b,l)).
+
+
+    // --------------------------------
+    // RULES 15-17: READING LEVEL
+    // --------------------------------
+
+    !u b :
+        (?r : ReadingLevelOf(u,r) & BookLevel(b,r))
+        => LevelMatch(u,b).
+
+    !u b :
+        LevelMatch(u,b)
+        => (?r : ReadingLevelOf(u,r) & BookLevel(b,r)).
+
+    // Rule 16: Beginner
+    !u b :
+        (ReadingLevelOf(u,Beginner) & BookLevel(b,Beginner))
+        => LevelMatch(u,b).
+
+    // Rule 17: Advanced
+    !u b :
+        (ReadingLevelOf(u,Advanced) & BookLevel(b,Advanced))
+        => LevelMatch(u,b).
+
+
+    // --------------------------------
+    // RULES 18-20: LENGTH MATCHING
+    // --------------------------------
+
+    !u b :
+        (?k : PrefersLength(u,k) & BookLength(b,k))
+        => LengthMatch(u,b).
+
+    !u b :
+        LengthMatch(u,b)
+        => (?k : PrefersLength(u,k) & BookLength(b,k)).
+
+    // Rule 19: Short
+    !u b :
+        (PrefersLength(u,Short) & BookLength(b,Short))
+        => LengthMatch(u,b).
+
+    // Rule 20: Long
+    !u b :
+        (PrefersLength(u,Long) & BookLength(b,Long))
+        => LengthMatch(u,b).
+
+
+    // --------------------------------
+    // RULES 21-22: AGE SUITABILITY
+    // --------------------------------
+
+    // Every user has exactly one age group.
+
+    !u : ?g : UserAgeGroup(u,g).
+
+    !u g h :
+        (UserAgeGroup(u,g) & UserAgeGroup(u,h))
+        => g = h.
+
+    // Age suitability is determined by the compatibility table.
+
+    !u b :
+        (?g c :
+            UserAgeGroup(u,g) &
+            BookAgeClass(b,c) &
+            AgeClassAllows(c,g))
+        => AgeSuitable(u,b).
+
+    !u b :
+        AgeSuitable(u,b)
+        => (?g c :
+            UserAgeGroup(u,g) &
+            BookAgeClass(b,c) &
+            AgeClassAllows(c,g)).
+
+    // Rule 22: Every book has exactly one age class.
+
+    !b : ?c : BookAgeClass(b,c).
+
+    !b c d :
+        (BookAgeClass(b,c) & BookAgeClass(b,d))
+        => c = d.
+
+
+    // --------------------------------
+    // RULE 23: HARD EXCLUSIONS
+    // --------------------------------
+
+    // Exclude books containing rejected content.
+
+    !u b t :
+        (RejectsContent(u,t) & HasContentTag(b,t))
+        => Excluded(u,b).
+
+    // Exclude books unsuitable for the user's age.
+
+    !u b g c :
+        (UserAgeGroup(u,g) &
+         BookAgeClass(b,c) &
+         ~AgeClassAllows(c,g))
+        => Excluded(u,b).
+
+    // Exclusion is only based on these two hard restrictions.
+
+    !u b :
+        Excluded(u,b)
+        =>
+        (
+            (?t : RejectsContent(u,t) & HasContentTag(b,t))
+            |
+            (?g c :
+                UserAgeGroup(u,g) &
+                BookAgeClass(b,c) &
+                ~AgeClassAllows(c,g))
+        ).
+
+
+    // --------------------------------
+    // RULE 24: FORMAT MATCHING
+    // --------------------------------
+
+    !u b :
+        (?f : PrefersFormat(u,f) & AvailableInFormat(b,f))
+        => FormatMatch(u,b).
+
+    !u b :
+        FormatMatch(u,b)
+        => (?f : PrefersFormat(u,f) & AvailableInFormat(b,f)).
+}
+
+
+procedure main() {
+    model = allmodels(T, S)
+    printmodels(model)
+}
