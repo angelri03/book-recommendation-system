@@ -1,0 +1,59 @@
+Warning: Verifying and/or autocompleting structure S
+Number of models: 1
+Model 1
+=======
+structure  : V {
+  AgeClass = { "Age12Plus"; "Age16Plus"; "Age18Plus"; "AllAges" }
+  AgeGroup = { "Adult18Plus"; "To15"; "To17"; "Under12" }
+  Book = { "B021"; "B022"; "B023"; "B024"; "B025"; "B026"; "B027"; "B028"; "B029"; "B030" }
+  ContentTag = { "Horror"; "StrongLanguage"; "Violence" }
+  Format = { "Audiobook"; "Ebook"; "Print" }
+  Language = { "English"; "French"; "German"; "Hindi" }
+  LengthCategory = { "Long"; "Medium"; "Short" }
+  ReadingLevel = { "Advanced"; "Beginner"; "Intermediate" }
+  User = { "User1" }
+  AgeClassAllows = { "Age12Plus","Adult18Plus"; "Age12Plus","To15"; "Age12Plus","To17"; "Age16Plus","Adult18Plus"; "Age16Plus","To17"; "Age18Plus","Adult18Plus"; "AllAges","Adult18Plus"; "AllAges","To15"; "AllAges","To17"; "AllAges","Under12" }
+  AgeSuitable = { "User1","B021"; "User1","B022"; "User1","B023"; "User1","B024"; "User1","B025"; "User1","B026"; "User1","B027"; "User1","B028"; "User1","B029"; "User1","B030" }
+  AvailableIn = { "B021","English"; "B021","French"; "B021","German"; "B022","English"; "B022","French"; "B022","German"; "B023","English"; "B023","French"; "B023","German"; "B024","English"; "B024","French"; "B024","German"; "B025","English"; "B025","French"; "B025","Hindi"; "B026","English"; "B026","French"; "B026","German"; "B027","English"; "B027","French"; "B027","German"; "B028","English"; "B028","French"; "B028","German"; "B029","English"; "B029","French"; "B029","German"; "B030","English"; "B030","French"; "B030","German" }
+  AvailableInFormat = { "B021","Audiobook"; "B021","Ebook"; "B021","Print"; "B022","Audiobook"; "B022","Ebook"; "B022","Print"; "B023","Audiobook"; "B023","Ebook"; "B023","Print"; "B024","Audiobook"; "B024","Ebook"; "B024","Print"; "B025","Audiobook"; "B025","Ebook"; "B025","Print"; "B026","Audiobook"; "B026","Ebook"; "B026","Print"; "B027","Audiobook"; "B027","Ebook"; "B027","Print"; "B028","Audiobook"; "B028","Ebook"; "B028","Print"; "B029","Ebook"; "B029","Print"; "B030","Audiobook"; "B030","Ebook"; "B030","Print" }
+  BookAgeClass = { "B021","AllAges"; "B022","Age12Plus"; "B023","Age12Plus"; "B024","Age12Plus"; "B025","Age12Plus"; "B026","Age16Plus"; "B027","Age12Plus"; "B028","AllAges"; "B029","Age18Plus"; "B030","Age12Plus" }
+  BookLength = { "B021","Short"; "B022","Short"; "B023","Long"; "B024","Long"; "B025","Medium"; "B026","Long"; "B027","Long"; "B028","Long"; "B029","Long"; "B030","Short" }
+  BookLevel = { "B021","Beginner"; "B022","Intermediate"; "B023","Intermediate"; "B024","Intermediate"; "B025","Beginner"; "B026","Advanced"; "B027","Intermediate"; "B028","Beginner"; "B029","Advanced"; "B030","Intermediate" }
+  Excluded = {  }
+  FormatMatch = {  }
+  HasContentTag = { "B022","Violence"; "B023","Violence"; "B026","Violence"; "B027","StrongLanguage"; "B029","Horror"; "B029","Violence"; "B030","Violence" }
+  LanguageMatch = {  }
+  LengthMatch = {  }
+  LevelMatch = {  }
+  PrefersFormat = {  }
+  PrefersLanguage = {  }
+  PrefersLength = {  }
+  ReadingLevelOf = {  }
+  RejectsContent = {  }
+  UserAgeGroup = { "User1","Adult18Plus" }
+  Adult18Plus = "Adult18Plus"
+  Advanced = "Advanced"
+  Age12Plus = "Age12Plus"
+  Age16Plus = "Age16Plus"
+  Age18Plus = "Age18Plus"
+  AllAges = "AllAges"
+  Audiobook = "Audiobook"
+  Beginner = "Beginner"
+  Ebook = "Ebook"
+  English = "English"
+  French = "French"
+  German = "German"
+  Hindi = "Hindi"
+  Horror = "Horror"
+  Intermediate = "Intermediate"
+  Long = "Long"
+  Medium = "Medium"
+  Print = "Print"
+  Short = "Short"
+  StrongLanguage = "StrongLanguage"
+  To15 = "To15"
+  To17 = "To17"
+  Under12 = "Under12"
+  Violence = "Violence"
+}
+

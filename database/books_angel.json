@@ -1,0 +1,343 @@
+[
+  {
+    "book_id": "B001",
+    "title": "Project Hail Mary",
+    "authors": [
+      "Andy Weir"
+    ],
+    "genres": [
+      "Science Fiction"
+    ],
+    "interests": [
+      "Space Mission",
+      "First Contact",
+      "Biology",
+      "Engineering"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Long",
+    "age_suitability": "12+",
+    "content_tags": [],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B002",
+    "title": "Les Fleurs du mal",
+    "authors": [
+      "Charles Baudelaire"
+    ],
+    "genres": [
+      "Poetry"
+    ],
+    "interests": [
+      "Melancholy",
+      "Decadence",
+      "Aesthetics",
+      "Urban Life"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Advanced",
+    "length": "Medium",
+    "age_suitability": "16+",
+    "content_tags": [],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B003",
+    "title": "Nineteen Eighty-Four (1984)",
+    "authors": [
+      "George Orwell"
+    ],
+    "genres": [
+      "Dystopian",
+      "Science Fiction"
+    ],
+    "interests": [
+      "Surveillance",
+      "Totalitarianism",
+      "Politics"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Long",
+    "age_suitability": "16+",
+    "content_tags": [
+      "Violence"
+    ],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B004",
+    "title": "No Longer Human",
+    "authors": [
+      "Osamu Dazai"
+    ],
+    "genres": [
+      "Literary Fiction"
+    ],
+    "interests": [
+      "Alienation",
+      "Depression",
+      "Identity"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Short",
+    "age_suitability": "16+",
+    "content_tags": [],
+    "formats": [
+      "Print",
+      "Ebook"
+    ]
+  },
+  {
+    "book_id": "B005",
+    "title": "White Nights",
+    "authors": [
+      "Fyodor Dostoevsky"
+    ],
+    "genres": [
+      "Romance",
+      "Literary Fiction"
+    ],
+    "interests": [
+      "Loneliness",
+      "Unrequited Love",
+      "Urban Life"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Short",
+    "age_suitability": "12+",
+    "content_tags": [],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B006",
+    "title": "Frankenstein",
+    "authors": [
+      "Mary Shelley"
+    ],
+    "genres": [
+      "Gothic",
+      "Science Fiction"
+    ],
+    "interests": [
+      "Scientific Ambition",
+      "Artificial Life",
+      "Alienation"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Advanced",
+    "length": "Medium",
+    "age_suitability": "12+",
+    "content_tags": [
+      "Violence",
+      "Horror"
+    ],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B007",
+    "title": "Letters to a Young Poet",
+    "authors": [
+      "Rainer Maria Rilke"
+    ],
+    "genres": [
+      "Nonfiction"
+    ],
+    "interests": [
+      "Writing Advice",
+      "Solitude",
+      "Creativity"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Short",
+    "age_suitability": "All ages",
+    "content_tags": [],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B008",
+    "title": "Die Leiden des jungen Werthers (The Sorrows of Young Werther)",
+    "authors": [
+      "Johann Wolfgang von Goethe"
+    ],
+    "genres": [
+      "Romance",
+      "Literary Fiction"
+    ],
+    "interests": [
+      "Unrequited Love",
+      "Melancholy",
+      "Nature",
+      "Depression"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Short",
+    "age_suitability": "16+",
+    "content_tags": [],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B009",
+    "title": "Thirteen Reasons Why",
+    "authors": [
+      "Jay Asher"
+    ],
+    "genres": [
+      "Young Adult",
+      "Mystery"
+    ],
+    "interests": [
+      "Depression",
+      "Bullying",
+      "Loneliness"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Beginner",
+    "length": "Medium",
+    "age_suitability": "16+",
+    "content_tags": [
+      "Violence",
+      "StrongLanguage"
+    ],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B010",
+    "title": "The Communist Manifesto",
+    "authors": [
+      "Karl Marx",
+      "Friedrich Engels"
+    ],
+    "genres": [
+      "Nonfiction",
+      "Philosophical"
+    ],
+    "interests": [
+      "Politics",
+      "Economics",
+      "Society",
+      "Class Struggle"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Short",
+    "age_suitability": "12+",
+    "content_tags": [],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B031",
+    "title": "Of Mice and Men",
+    "authors": [
+      "John Steinbeck"
+    ],
+    "genres": [
+      "Literary Fiction",
+      "Classic"
+    ],
+    "interests": [
+      "Friendship",
+      "Loneliness",
+      "American Dream"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Short",
+    "age_suitability": "12+",
+    "content_tags": [
+      "Violence",
+      "StrongLanguage"
+    ],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  }
+]
