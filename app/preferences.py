@@ -73,16 +73,28 @@ def render() -> None:
     st.caption("Leave a field empty if you have no preference.")
 
     with st.form("preferences_form"):
-        chosen_genres = st.multiselect("Preferred genres", genres)
+        chosen_genres = st.multiselect(
+            "Preferred genres",
+            genres,
+            help="A book matches if it has any of these genres. "
+            "Leave empty to accept every genre.",
+        )
         primary = st.selectbox(
             "Primary genre (optional, must be one of the preferred genres)",
             ["No primary genre"] + genres,
+            help="Optional. Must also be one of your preferred genres.",
         )
         chosen_interests = st.multiselect(
             "Interests / topics",
             interests,
+            help="Broad interests (Technology, Education, Mental Health, Self-discovery) "
+            "also match related topics.",
         )
-        chosen_authors = st.multiselect("Preferred authors", authors)
+        chosen_authors = st.multiselect(
+            "Preferred authors",
+            authors,
+            help="A book matches if any of its authors is selected.",
+        )
         submitted = st.form_submit_button("Create IDP input facts")
 
     if not submitted:
@@ -90,7 +102,7 @@ def render() -> None:
 
     primary_genre = None if primary == "No primary genre" else primary
     if primary_genre and primary_genre not in chosen_genres:
-        st.error("The primary genre must also be selected as a preferred genre (rule 3).")
+        st.error("The primary genre must also be selected as a preferred genre.")
         return
 
     preferences = {

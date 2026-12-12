@@ -18,6 +18,7 @@ With Streamlit installed:
 
 ```powershell
 python -m pip install streamlit
+python -m streamlit run app/bookwise_app.py   # combined app
 python -m streamlit run app/suitability.py
 python -m streamlit run app/preferences.py
 ```
