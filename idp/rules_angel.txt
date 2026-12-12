@@ -1,0 +1,385 @@
+vocabulary V {
+    type User
+    type Book
+    type Genre
+    type Interest
+    type Author
+    type Count isa int
+
+    // Broad interests
+    Technology : Interest
+    Education : Interest
+
+    // ---- User preferences (input facts) ----
+    LikesGenre(User, Genre)          // user selected this genre
+    PrimaryGenre(User, Genre)        // the user's single most important genre (optional)
+    LikesInterest(User, Interest)    // user selected this interest/topic
+    PrefersAuthor(User, Author)      // user selected this author
+
+    // ---- Book facts ----
+    HasGenre(Book, Genre)            // book belongs to genre (a book may have several)
+    HasInterest(Book, Interest)      // book is tagged with topic/theme
+    WrittenBy(Book, Author)          // authorship (a book may have several authors)
+    RelatedTopic(Interest, Interest) // RelatedTopic(t,i): tag t counts as evidence for broad interest i
+
+    // ---- Derived relations: rules 1-4 (genre) ----
+    GenreMatch(User, Book)
+    MatchedGenre(User, Book, Genre)
+    GenreMatchCount(User, Book) : Count
+    PrimaryGenreMatch(User, Book)
+    SecondaryGenreMatch(User, Book)
+    MultiGenreMatch(User, Book)
+
+    // ---- Derived relations: rules 5-8 (interests) ----
+    MatchedInterest(User, Book, Interest)
+    InterestMatch(User, Book)
+    InterestMatchCount(User, Book) : Count
+    MultiInterestMatch(User, Book)
+
+    // ---- Derived relations: rules 9-11 (authors) ----
+    MatchedAuthor(User, Book, Author)
+    AuthorMatch(User, Book)
+    MultiAuthorMatch(User, Book)
+    AuthorGenreMatch(User, Book)
+
+    // ---- Derived relations: rule 12 (blank genre field) ----
+    NoGenrePreference(User)
+    GenreSatisfied(User, Book)
+}
+
+
+structure S : V {
+
+    // --------------------------------
+    // TEST USERS (see tests/angel_scenarios.md)
+    // --------------------------------
+    // UserA: multiple genres and interests  (Scenario A)
+    // UserB: no genre selected              (Scenario B)
+    // UserC: primary genre + co-authors     (Scenario C)
+    // UserD: broad interests MentalHealth and SelfDiscovery (Scenario D)
+
+    User = {UserA; UserB; UserC; UserD}
+
+    Count = {0..10}
+
+    Book = {
+        B001; B002; B003; B004; B005;
+        B006; B007; B008; B009; B010;
+        B031; B021; B022; B023; B024;
+        B025; B026; B027; B028; B029;
+        B030
+    }
+
+    Genre = {
+        Adventure; Classic; Dystopian; Fantasy;
+        Fiction; Gothic; Horror; LiteraryFiction;
+        Mystery; Nonfiction; Philosophical; Poetry;
+        PoliticalFiction; Romance; Satire; ScienceFiction;
+        Thriller; YoungAdult
+    }
+
+    Interest = {
+        Aesthetics; Alienation; AmericanDream; ArtificialLife;
+        Biology; Bullying; ClassStruggle; Creativity;
+        Decadence; Depression; Ecology; Economics;
+        Education; Engineering; FirstContact; Friendship;
+        Identity; Imagination; Loneliness; Magic;
+        Melancholy; MentalHealth; Mythology; Nature;
+        Perseverance; PersonalGrowth; Politics; Psychology;
+        Purpose; Relationships; Science; ScientificAmbition;
+        SelfDiscovery; Society; Solitude; SpaceMission;
+        Surveillance; Survival; Suspense; Technology;
+        Totalitarianism; UnrequitedLove; UrbanLife; WritingAdvice
+    }
+
+    Author = {
+        AndyWeir; AntoineDeSaintExupery; CharlesBaudelaire;
+        ErnestHemingway; FrankHerbert; FriedrichEngels;
+        FyodorDostoevsky; GeorgeOrwell; JKRowling;
+        JRRTolkien; JaneAusten; JayAsher;
+        JohannWolfgangVonGoethe; JohnSteinbeck; KarlMarx;
+        MaryShelley; OsamuDazai; PauloCoelho;
+        RainerMariaRilke; StephenKing
+    }
+
+    // Constant interpretations
+    Technology = Technology
+    Education = Education
+
+
+    // --------------------------------
+    // USER PROFILE
+    // --------------------------------
+
+    LikesGenre = {
+        (UserA,Romance); (UserA,LiteraryFiction);
+        (UserC,Nonfiction); (UserC,Philosophical); (UserC,ScienceFiction)
+    }
+
+    PrimaryGenre = {
+        (UserC,Nonfiction)
+    }
+
+    LikesInterest = {
+        (UserA,UnrequitedLove); (UserA,Melancholy); (UserA,Technology);
+        (UserB,Education);
+        (UserD,MentalHealth); (UserD,SelfDiscovery)
+    }
+
+    PrefersAuthor = {
+        (UserC,KarlMarx); (UserC,FriedrichEngels); (UserC,AndyWeir)
+    }
+
+
+    // --------------------------------
+    // RULES 1-4: GENRE DATA
+    // --------------------------------
+
+    HasGenre = {
+        (B001,ScienceFiction); (B002,Poetry); (B003,Dystopian); (B003,ScienceFiction);
+        (B004,LiteraryFiction); (B005,Romance); (B005,LiteraryFiction); (B006,Gothic);
+        (B006,ScienceFiction); (B007,Nonfiction); (B008,Romance); (B008,LiteraryFiction);
+        (B009,YoungAdult); (B009,Mystery); (B010,Nonfiction); (B010,Philosophical);
+        (B031,LiteraryFiction); (B031,Classic); (B021,Fiction); (B021,Philosophical);
+        (B022,PoliticalFiction); (B022,Satire); (B023,Fantasy); (B023,Adventure);
+        (B024,Classic); (B024,Romance); (B025,Fiction); (B025,Adventure);
+        (B026,ScienceFiction); (B027,ScienceFiction); (B028,Fantasy); (B028,Adventure);
+        (B029,Horror); (B029,Thriller); (B030,LiteraryFiction); (B030,Classic)
+    }
+
+
+    // --------------------------------
+    // RULES 5-8: INTEREST / TOPIC DATA
+    // --------------------------------
+
+    HasInterest = {
+        (B001,SpaceMission); (B001,FirstContact); (B001,Biology); (B001,Engineering);
+        (B002,Melancholy); (B002,Decadence); (B002,Aesthetics); (B002,UrbanLife);
+        (B003,Surveillance); (B003,Totalitarianism); (B003,Politics); (B004,Alienation);
+        (B004,Depression); (B004,Identity); (B005,Loneliness); (B005,UnrequitedLove);
+        (B005,UrbanLife); (B006,ScientificAmbition); (B006,ArtificialLife); (B006,Alienation);
+        (B007,WritingAdvice); (B007,Solitude); (B007,Creativity); (B008,UnrequitedLove);
+        (B008,Melancholy); (B008,Nature); (B008,Depression); (B009,Depression);
+        (B009,Bullying); (B009,Loneliness); (B010,Politics); (B010,Economics);
+        (B010,Society); (B010,ClassStruggle); (B031,Friendship); (B031,Loneliness);
+        (B031,AmericanDream); (B021,Friendship); (B021,Imagination); (B022,Politics);
+        (B022,Society); (B023,Friendship); (B023,Mythology); (B024,Relationships);
+        (B024,Society); (B025,PersonalGrowth); (B025,Purpose); (B026,Politics);
+        (B026,Ecology); (B026,Technology); (B027,Science); (B027,Technology);
+        (B027,Survival); (B028,Magic); (B028,Friendship); (B029,Psychology);
+        (B029,Suspense); (B030,Nature); (B030,Perseverance)
+    }
+
+    // Topic taxonomy for rules 7 and 8, plus the broad interests
+    // MentalHealth and SelfDiscovery (handled by the general rule 5).
+    // A book tagged with the left topic supports the broad interest on the right.
+    RelatedTopic = {
+        (Engineering,Technology);
+        (ArtificialLife,Technology);
+        (SpaceMission,Technology);
+        (Surveillance,Technology);
+        (Biology,Education);
+        (Economics,Education);
+        (Science,Education);
+        (WritingAdvice,Education);
+        (Depression,MentalHealth);
+        (Loneliness,MentalHealth);
+        (Alienation,MentalHealth);
+        (Melancholy,MentalHealth);
+        (Bullying,MentalHealth);
+        (Solitude,MentalHealth);
+        (Psychology,MentalHealth);
+        (Identity,SelfDiscovery);
+        (Purpose,SelfDiscovery);
+        (PersonalGrowth,SelfDiscovery);
+        (Creativity,SelfDiscovery)
+    }
+
+
+    // --------------------------------
+    // RULES 9-11: AUTHORSHIP DATA
+    // --------------------------------
+
+    WrittenBy = {
+        (B001,AndyWeir); (B002,CharlesBaudelaire); (B003,GeorgeOrwell); (B004,OsamuDazai);
+        (B005,FyodorDostoevsky); (B006,MaryShelley); (B007,RainerMariaRilke); (B008,JohannWolfgangVonGoethe);
+        (B009,JayAsher); (B010,KarlMarx); (B010,FriedrichEngels); (B031,JohnSteinbeck);
+        (B021,AntoineDeSaintExupery); (B022,GeorgeOrwell); (B023,JRRTolkien); (B024,JaneAusten);
+        (B025,PauloCoelho); (B026,FrankHerbert); (B027,AndyWeir); (B028,JKRowling);
+        (B029,StephenKing); (B030,ErnestHemingway)
+    }
+}
+
+
+theory T : V {
+
+    // --------------------------------
+    // DATA INTEGRITY
+    // --------------------------------
+
+    // Every book has at least one genre and at least one author.
+    !b : ?g : HasGenre(b,g).
+    !b : ?a : WrittenBy(b,a).
+
+
+    // --------------------------------
+    // RULE 1: GENRE MATCH
+    // If a user likes a genre and a book belongs to that genre, the book receives a genre match.
+    // --------------------------------
+
+    !u b :
+        GenreMatch(u,b)
+        <=> (?g : LikesGenre(u,g) & HasGenre(b,g)).
+
+
+    // --------------------------------
+    // RULE 2: MULTIPLE GENRE MATCH
+    // Each preferred genre that the book belongs to is recognised individually, and the number of matched genres is recorded.
+    // --------------------------------
+
+    !u b g :
+        MatchedGenre(u,b,g)
+        <=> (LikesGenre(u,g) & HasGenre(b,g)).
+
+    !u[User] b[Book] :
+        GenreMatchCount(u,b) = #{g[Genre] : MatchedGenre(u,b,g)}.
+
+
+    // --------------------------------
+    // RULE 3: PRIMARY GENRE PREFERENCE
+    // A user may mark at most one liked genre as primary. A match on the primary genre is distinguished from a match on secondary genres only.
+    // --------------------------------
+
+    // A primary genre must also be a liked genre.
+    !u g :
+        PrimaryGenre(u,g) => LikesGenre(u,g).
+
+    // At most one primary genre per user.
+    !u g h :
+        (PrimaryGenre(u,g) & PrimaryGenre(u,h)) => g = h.
+
+    !u b :
+        PrimaryGenreMatch(u,b)
+        <=> (?g : PrimaryGenre(u,g) & HasGenre(b,g)).
+
+    // Secondary match: the book matches a liked genre, but not the primary one.
+    !u b :
+        SecondaryGenreMatch(u,b)
+        <=> (GenreMatch(u,b) & ~PrimaryGenreMatch(u,b)).
+
+
+    // --------------------------------
+    // RULE 4: MULTI-GENRE BOOK
+    // A book with several genres can satisfy two or more of the user's genre preferences at the same time.
+    // --------------------------------
+
+    !u b :
+        MultiGenreMatch(u,b)
+        <=> (?g1 g2 : g1 ~= g2 & MatchedGenre(u,b,g1) & MatchedGenre(u,b,g2)).
+
+
+    // --------------------------------
+    // RULE 5: INTEREST MATCH
+    // A user's interest is matched if the book is tagged with it directly, or with a topic related to it.
+    // --------------------------------
+
+    !u b i :
+        MatchedInterest(u,b,i)
+        <=> (LikesInterest(u,i) &
+             (HasInterest(b,i) | (?t : HasInterest(b,t) & RelatedTopic(t,i)))).
+
+    !u b :
+        InterestMatch(u,b)
+        <=> (?i : MatchedInterest(u,b,i)).
+
+
+    // --------------------------------
+    // RULE 6: MULTIPLE INTEREST MATCHES
+    // The number of matched interests measures support; a book matching two or more interests is marked as a multi-interest match.
+    // --------------------------------
+
+    !u[User] b[Book] :
+        InterestMatchCount(u,b) = #{i[Interest] : MatchedInterest(u,b,i)}.
+
+    !u b :
+        MultiInterestMatch(u,b)
+        <=> (?i1 i2 : i1 ~= i2 & MatchedInterest(u,b,i1) & MatchedInterest(u,b,i2)).
+
+
+    // --------------------------------
+    // RULE 7: TECHNOLOGY INTEREST
+    // If the user is interested in technology, a book tagged with a technology-related topic matches that interest.
+    // --------------------------------
+
+    !u b :
+        (LikesInterest(u,Technology) &
+         (?t : HasInterest(b,t) & RelatedTopic(t,Technology)))
+        => MatchedInterest(u,b,Technology).
+
+
+    // --------------------------------
+    // RULE 8: EDUCATIONAL INTEREST
+    // If the user is interested in learning/education, a book tagged with an educational topic matches that interest.
+    // --------------------------------
+
+    !u b :
+        (LikesInterest(u,Education) &
+         (?t : HasInterest(b,t) & RelatedTopic(t,Education)))
+        => MatchedInterest(u,b,Education).
+
+
+    // --------------------------------
+    // RULE 9: PREFERRED AUTHOR
+    // A book written by an author the user prefers receives an author match.
+    // --------------------------------
+
+    !u b :
+        AuthorMatch(u,b)
+        <=> (?a : PrefersAuthor(u,a) & WrittenBy(b,a)).
+
+
+    // --------------------------------
+    // RULE 10: MULTIPLE PREFERRED AUTHORS
+    // Any one preferred author is enough for AuthorMatch.
+    // Each matching author is recognised individually; matching more than one author requires the book to actually have several authors.
+    // --------------------------------
+
+    !u b a :
+        MatchedAuthor(u,b,a)
+        <=> (PrefersAuthor(u,a) & WrittenBy(b,a)).
+
+    !u b :
+        MultiAuthorMatch(u,b)
+        <=> (?a1 a2 : a1 ~= a2 & MatchedAuthor(u,b,a1) & MatchedAuthor(u,b,a2)).
+
+
+    // --------------------------------
+    // RULE 11: AUTHOR AND GENRE COMBINATION
+    // A book matching both a preferred author and a preferred genre satisfies both conditions.
+    // --------------------------------
+
+    !u b :
+        AuthorGenreMatch(u,b)
+        <=> (AuthorMatch(u,b) & GenreMatch(u,b)).
+
+
+    // --------------------------------
+    // RULE 12: NO GENRE PREFERENCE
+    // If the user selected no genre, the genre criterion counts as satisfied for every book, so a blank genre field never disqualifies a book.
+    // No rule in 1-12 derives Excluded.
+    // --------------------------------
+
+    !u :
+        NoGenrePreference(u)
+        <=> ~(?g : LikesGenre(u,g)).
+
+    !u b :
+        GenreSatisfied(u,b)
+        <=> (GenreMatch(u,b) | NoGenrePreference(u)).
+}
+
+
+procedure main() {
+    model = allmodels(T, S)
+    printmodels(model)
+}

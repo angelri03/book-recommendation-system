@@ -1,15 +1,16 @@
-# BookWise ISAR project workspace
+# BookWise — Book Recommendation Expert System
 
-This workspace currently contains Kabir's Person 2 contribution. It does not contain shared Angel Rules 1–12, Arjun Rules 25–36, or a full Streamlit application entry point. The suitability model is complete and self-contained for the files currently present; merge its vocabulary and facts into the team's agreed shared model when those files are available.
+## Project structure
 
-## Project files
-
-- `idp/rules_kabir.txt` — IDP text file in the same format as `idp_example_familytree.txt`, with vocabulary, ten-book structure, Rules 13–24, and `main` procedure.
-- `database/books_kabir.json` — the ten source book records B021–B030.
-- `app/suitability.py` — Streamlit inputs and IDP fact formatting only; it does not compute recommendations.
-- `fol/rules_13_24.md` — readable FOL statements and modelling notes.
-- `tests/person2_scenarios.md` — required scenario inputs, expected conclusions, and IDP run status.
-- `report/suitability_subsection_draft.md` — report prose.
+| Folder      | Contents                                     |
+|-------------|----------------------------------------------|
+| `database/` | Book records (JSON) and field definitions    |
+| `fol/`      | FOL translations and modelling notes         |
+| `idp/`      | IDP models: vocabulary                       |
+| `app/`      | Streamlit input forms                        |
+| `tests/`    | Scenario inputs, expected and actual results |
+| `output/`   | Saved IDP output                             |
+| `report/`   | Report subsection drafts                     |
 
 ## Run
 
@@ -18,11 +19,13 @@ With Streamlit installed:
 ```powershell
 python -m pip install streamlit
 python -m streamlit run app/suitability.py
+python -m streamlit run app/preferences.py
 ```
 
 Run the logical model with the course IDP executable from the project root:
 
 ```text
+idp idp/rules_angel.txt
 idp idp/rules_kabir.txt
 ```
 
