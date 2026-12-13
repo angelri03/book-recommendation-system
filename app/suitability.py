@@ -14,7 +14,7 @@ LEVELS = ["Beginner", "Intermediate", "Advanced"]
 LENGTHS = ["Short", "Medium", "Long"]
 FORMATS = ["Print", "Ebook", "Audiobook"]
 CONTENT_TAGS = ["Violence", "StrongLanguage", "Horror"]
-AGE_GROUPS = ["Under12", "12To15", "16To17", "Adult18Plus"]
+AGE_GROUPS = ["Under12", "To15", "To17", "Adult18Plus"]
 USER_ID = "User1"
 
 

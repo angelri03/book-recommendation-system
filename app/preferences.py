@@ -32,7 +32,12 @@ def load_books() -> list[dict]:
 
 
 def options(books: list[dict], field: str, extra: list[str] | None = None) -> list[str]:
-    values = {value for book in books for value in book[field]}
+    values = {
+        value
+        for book in books
+        for value in (book[field] if isinstance(book[field], list) else [book[field]])
+        if value is not None
+    }
     values.update(extra or [])
     return sorted(values)
 

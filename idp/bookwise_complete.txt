@@ -1,0 +1,989 @@
+// BookWise unified IDP3 model — Rules 1–36.
+// Book facts are generated from database/books_*.json by scripts/build_unified_idp.py.
+// User fact assignments below are the runtime input surface used by the Streamlit app.
+
+vocabulary V {
+    type User
+    type Book
+    type Genre
+    type Interest
+    type Author
+    type Language
+    type ReadingLevel
+    type LengthCategory
+    type Format
+    type AgeGroup
+    type AgeClass
+    type ContentTag
+    type Criterion
+    type Count isa int
+
+    Adventure : Genre
+    Classic : Genre
+    Dystopian : Genre
+    Fantasy : Genre
+    Fiction : Genre
+    Gothic : Genre
+    Horror : Genre
+    LiteraryFiction : Genre
+    Mystery : Genre
+    Nonfiction : Genre
+    Philosophical : Genre
+    Poetry : Genre
+    PoliticalFiction : Genre
+    Romance : Genre
+    Satire : Genre
+    ScienceFiction : Genre
+    Thriller : Genre
+    YoungAdult : Genre
+    Aesthetics : Interest
+    Alienation : Interest
+    AmericanDream : Interest
+    ArtificialLife : Interest
+    Biology : Interest
+    Bullying : Interest
+    ClassStruggle : Interest
+    Creativity : Interest
+    Decadence : Interest
+    Depression : Interest
+    Ecology : Interest
+    Economics : Interest
+    Education : Interest
+    Engineering : Interest
+    Ethics : Interest
+    FirstContact : Interest
+    Friendship : Interest
+    HumanNature : Interest
+    Identity : Interest
+    Imagination : Interest
+    Loneliness : Interest
+    Magic : Interest
+    Melancholy : Interest
+    MentalHealth : Interest
+    Mythology : Interest
+    Nature : Interest
+    Perseverance : Interest
+    PersonalGrowth : Interest
+    Politics : Interest
+    Psychology : Interest
+    Purpose : Interest
+    Relationships : Interest
+    Science : Interest
+    ScientificAmbition : Interest
+    SelfDiscovery : Interest
+    Society : Interest
+    Solitude : Interest
+    SpaceMission : Interest
+    Surveillance : Interest
+    Survival : Interest
+    Suspense : Interest
+    Technology : Interest
+    Totalitarianism : Interest
+    UnrequitedLove : Interest
+    UrbanLife : Interest
+    WritingAdvice : Interest
+    AgathaChristie : Author
+    AldousHuxley : Author
+    AndyWeir : Author
+    AntoineDeSaintExupery : Author
+    CharlesBaudelaire : Author
+    DanielKahneman : Author
+    ErnestHemingway : Author
+    FrankHerbert : Author
+    FriedrichEngels : Author
+    FyodorDostoevsky : Author
+    GeorgeOrwell : Author
+    JKRowling : Author
+    JRRTolkien : Author
+    JamesClear : Author
+    JaneAusten : Author
+    JayAsher : Author
+    JohannWolfgangVonGoethe : Author
+    JohnSteinbeck : Author
+    JonKrakauer : Author
+    JosteinGaarder : Author
+    KarlMarx : Author
+    MarcusAurelius : Author
+    MaryShelley : Author
+    OsamuDazai : Author
+    PauloCoelho : Author
+    RainerMariaRilke : Author
+    RickRiordan : Author
+    StephenHawking : Author
+    StephenKing : Author
+    English : Language
+    French : Language
+    German : Language
+    Hindi : Language
+    Advanced : ReadingLevel
+    Beginner : ReadingLevel
+    Intermediate : ReadingLevel
+    Long : LengthCategory
+    Medium : LengthCategory
+    Short : LengthCategory
+    Audiobook : Format
+    Ebook : Format
+    Print : Format
+    Under12 : AgeGroup
+    To15 : AgeGroup
+    To17 : AgeGroup
+    Adult18Plus : AgeGroup
+    AllAges : AgeClass
+    Age12Plus : AgeClass
+    Age16Plus : AgeClass
+    Age18Plus : AgeClass
+    HorrorTag : ContentTag
+    StrongLanguageTag : ContentTag
+    ViolenceTag : ContentTag
+    GenreCrit : Criterion
+    InterestCrit : Criterion
+    AuthorCrit : Criterion
+    LanguageCrit : Criterion
+    LevelCrit : Criterion
+    LengthCrit : Criterion
+    FormatCrit : Criterion
+
+    LikesGenre(User, Genre)
+    PrimaryGenre(User, Genre)
+    LikesInterest(User, Interest)
+    PrefersAuthor(User, Author)
+    HasGenre(Book, Genre)
+    HasInterest(Book, Interest)
+    WrittenBy(Book, Author)
+    RelatedTopic(Interest, Interest)
+    GenreMatch(User, Book)
+    MatchedGenre(User, Book, Genre)
+    GenreMatchCount(User, Book) : Count
+    PrimaryGenreMatch(User, Book)
+    SecondaryGenreMatch(User, Book)
+    MultiGenreMatch(User, Book)
+    MatchedInterest(User, Book, Interest)
+    InterestMatch(User, Book)
+    InterestMatchCount(User, Book) : Count
+    MultiInterestMatch(User, Book)
+    MatchedAuthor(User, Book, Author)
+    AuthorMatch(User, Book)
+    MultiAuthorMatch(User, Book)
+    AuthorGenreMatch(User, Book)
+    NoGenrePreference(User)
+    GenreSatisfied(User, Book)
+
+    PrefersLanguage(User, Language)
+    AvailableIn(Book, Language)
+    ReadingLevelOf(User, ReadingLevel)
+    BookLevel(Book, ReadingLevel)
+    PrefersLength(User, LengthCategory)
+    BookLength(Book, LengthCategory)
+    PrefersFormat(User, Format)
+    AvailableInFormat(Book, Format)
+    UserAgeGroup(User, AgeGroup)
+    BookAgeClass(Book, AgeClass)
+    AgeClassAllows(AgeClass, AgeGroup)
+    RejectsContent(User, ContentTag)
+    HasContentTag(Book, ContentTag)
+    LanguageMatch(User, Book)
+    LevelMatch(User, Book)
+    LengthMatch(User, Book)
+    FormatMatch(User, Book)
+    AgeSuitable(User, Book)
+    ContentExcluded(User, Book)
+
+    HasRead(User, Book)
+    DislikesBook(User, Book)
+    DislikesGenre(User, Genre)
+    ExcludesAuthor(User, Author)
+    MandatoryCriterion(User, Criterion)
+    ExcludedByRead(User, Book)
+    ExcludedByDislikedBook(User, Book)
+    ExcludedByGenre(User, Book)
+    ExcludedByAuthor(User, Book)
+    Excluded(User, Book)
+    CriterionMatched(User, Book, Criterion)
+    MandatorySatisfied(User, Book)
+    Eligible(User, Book)
+    MatchCount(User, Book) : Count
+    MeetsMinThreshold(User, Book)
+    MeetsHighThreshold(User, Book)
+    HighMatchRecommendation(User, Book)
+    AlternativeRecommendation(User, Book)
+    Recommended(User, Book)
+    RecommendationReason(User, Book, Criterion)
+    NoRecommendation(User)
+}
+
+structure S : V {
+    User = {User1}
+    Book = {B001; B002; B003; B004; B005; B006; B007; B008; B009; B010; B011; B012; B013; B014; B015; B016; B017; B018; B019; B020; B021; B022; B023; B024; B025; B026; B027; B028; B029; B030; B031}
+    Genre = {Adventure; Classic; Dystopian; Fantasy; Fiction; Gothic; Horror; LiteraryFiction; Mystery; Nonfiction; Philosophical; Poetry; PoliticalFiction; Romance; Satire; ScienceFiction; Thriller; YoungAdult}
+    Interest = {Aesthetics; Alienation; AmericanDream; ArtificialLife; Biology; Bullying; ClassStruggle; Creativity; Decadence; Depression; Ecology; Economics; Education; Engineering; Ethics; FirstContact; Friendship; HumanNature; Identity; Imagination; Loneliness; Magic; Melancholy; MentalHealth; Mythology; Nature; Perseverance; PersonalGrowth; Politics; Psychology; Purpose; Relationships; Science; ScientificAmbition; SelfDiscovery; Society; Solitude; SpaceMission; Surveillance; Survival; Suspense; Technology; Totalitarianism; UnrequitedLove; UrbanLife; WritingAdvice}
+    Author = {AgathaChristie; AldousHuxley; AndyWeir; AntoineDeSaintExupery; CharlesBaudelaire; DanielKahneman; ErnestHemingway; FrankHerbert; FriedrichEngels; FyodorDostoevsky; GeorgeOrwell; JKRowling; JRRTolkien; JamesClear; JaneAusten; JayAsher; JohannWolfgangVonGoethe; JohnSteinbeck; JonKrakauer; JosteinGaarder; KarlMarx; MarcusAurelius; MaryShelley; OsamuDazai; PauloCoelho; RainerMariaRilke; RickRiordan; StephenHawking; StephenKing}
+    Language = {English; French; German; Hindi}
+    ReadingLevel = {Advanced; Beginner; Intermediate}
+    LengthCategory = {Long; Medium; Short}
+    Format = {Audiobook; Ebook; Print}
+    AgeGroup = {Under12; To15; To17; Adult18Plus}
+    AgeClass = {AllAges; Age12Plus; Age16Plus; Age18Plus}
+    ContentTag = {HorrorTag; StrongLanguageTag; ViolenceTag}
+    Criterion = {GenreCrit; InterestCrit; AuthorCrit; LanguageCrit; LevelCrit; LengthCrit; FormatCrit}
+    Count = {0..7}
+
+    Adventure = Adventure
+    Classic = Classic
+    Dystopian = Dystopian
+    Fantasy = Fantasy
+    Fiction = Fiction
+    Gothic = Gothic
+    Horror = Horror
+    LiteraryFiction = LiteraryFiction
+    Mystery = Mystery
+    Nonfiction = Nonfiction
+    Philosophical = Philosophical
+    Poetry = Poetry
+    PoliticalFiction = PoliticalFiction
+    Romance = Romance
+    Satire = Satire
+    ScienceFiction = ScienceFiction
+    Thriller = Thriller
+    YoungAdult = YoungAdult
+    Aesthetics = Aesthetics
+    Alienation = Alienation
+    AmericanDream = AmericanDream
+    ArtificialLife = ArtificialLife
+    Biology = Biology
+    Bullying = Bullying
+    ClassStruggle = ClassStruggle
+    Creativity = Creativity
+    Decadence = Decadence
+    Depression = Depression
+    Ecology = Ecology
+    Economics = Economics
+    Education = Education
+    Engineering = Engineering
+    Ethics = Ethics
+    FirstContact = FirstContact
+    Friendship = Friendship
+    HumanNature = HumanNature
+    Identity = Identity
+    Imagination = Imagination
+    Loneliness = Loneliness
+    Magic = Magic
+    Melancholy = Melancholy
+    MentalHealth = MentalHealth
+    Mythology = Mythology
+    Nature = Nature
+    Perseverance = Perseverance
+    PersonalGrowth = PersonalGrowth
+    Politics = Politics
+    Psychology = Psychology
+    Purpose = Purpose
+    Relationships = Relationships
+    Science = Science
+    ScientificAmbition = ScientificAmbition
+    SelfDiscovery = SelfDiscovery
+    Society = Society
+    Solitude = Solitude
+    SpaceMission = SpaceMission
+    Surveillance = Surveillance
+    Survival = Survival
+    Suspense = Suspense
+    Technology = Technology
+    Totalitarianism = Totalitarianism
+    UnrequitedLove = UnrequitedLove
+    UrbanLife = UrbanLife
+    WritingAdvice = WritingAdvice
+    AgathaChristie = AgathaChristie
+    AldousHuxley = AldousHuxley
+    AndyWeir = AndyWeir
+    AntoineDeSaintExupery = AntoineDeSaintExupery
+    CharlesBaudelaire = CharlesBaudelaire
+    DanielKahneman = DanielKahneman
+    ErnestHemingway = ErnestHemingway
+    FrankHerbert = FrankHerbert
+    FriedrichEngels = FriedrichEngels
+    FyodorDostoevsky = FyodorDostoevsky
+    GeorgeOrwell = GeorgeOrwell
+    JKRowling = JKRowling
+    JRRTolkien = JRRTolkien
+    JamesClear = JamesClear
+    JaneAusten = JaneAusten
+    JayAsher = JayAsher
+    JohannWolfgangVonGoethe = JohannWolfgangVonGoethe
+    JohnSteinbeck = JohnSteinbeck
+    JonKrakauer = JonKrakauer
+    JosteinGaarder = JosteinGaarder
+    KarlMarx = KarlMarx
+    MarcusAurelius = MarcusAurelius
+    MaryShelley = MaryShelley
+    OsamuDazai = OsamuDazai
+    PauloCoelho = PauloCoelho
+    RainerMariaRilke = RainerMariaRilke
+    RickRiordan = RickRiordan
+    StephenHawking = StephenHawking
+    StephenKing = StephenKing
+    English = English
+    French = French
+    German = German
+    Hindi = Hindi
+    Advanced = Advanced
+    Beginner = Beginner
+    Intermediate = Intermediate
+    Long = Long
+    Medium = Medium
+    Short = Short
+    Audiobook = Audiobook
+    Ebook = Ebook
+    Print = Print
+    HorrorTag = HorrorTag
+    StrongLanguageTag = StrongLanguageTag
+    ViolenceTag = ViolenceTag
+    GenreCrit = GenreCrit
+    InterestCrit = InterestCrit
+    AuthorCrit = AuthorCrit
+    LanguageCrit = LanguageCrit
+    LevelCrit = LevelCrit
+    LengthCrit = LengthCrit
+    FormatCrit = FormatCrit
+    Under12 = Under12
+    To15 = To15
+    To17 = To17
+    Adult18Plus = Adult18Plus
+    AllAges = AllAges
+    Age12Plus = Age12Plus
+    Age16Plus = Age16Plus
+    Age18Plus = Age18Plus
+
+    // Runtime user inputs: replace these empty assignments in the generated run file.
+    LikesGenre = {}
+    PrimaryGenre = {}
+    LikesInterest = {}
+    PrefersAuthor = {}
+    PrefersLanguage = {}
+    ReadingLevelOf = {}
+    PrefersLength = {}
+    PrefersFormat = {}
+    RejectsContent = {}
+    HasRead = {}
+    DislikesBook = {}
+    DislikesGenre = {}
+    ExcludesAuthor = {}
+    MandatoryCriterion = {}
+    UserAgeGroup = {(User1,Adult18Plus)}
+
+    HasGenre = {
+        (B001,ScienceFiction);
+        (B002,Poetry);
+        (B003,Dystopian);
+        (B003,ScienceFiction);
+        (B004,LiteraryFiction);
+        (B005,Romance);
+        (B005,LiteraryFiction);
+        (B006,Gothic);
+        (B006,ScienceFiction);
+        (B007,Nonfiction);
+        (B008,Romance);
+        (B008,LiteraryFiction);
+        (B009,YoungAdult);
+        (B009,Mystery);
+        (B010,Nonfiction);
+        (B010,Philosophical);
+        (B031,LiteraryFiction);
+        (B031,Classic);
+        (B011,Philosophical);
+        (B011,Fiction);
+        (B012,Nonfiction);
+        (B013,Nonfiction);
+        (B014,Dystopian);
+        (B014,PoliticalFiction);
+        (B014,ScienceFiction);
+        (B015,Fantasy);
+        (B015,Adventure);
+        (B015,YoungAdult);
+        (B016,Nonfiction);
+        (B016,Adventure);
+        (B017,Nonfiction);
+        (B018,Mystery);
+        (B018,Thriller);
+        (B019,LiteraryFiction);
+        (B019,Classic);
+        (B019,Philosophical);
+        (B020,Philosophical);
+        (B020,Classic);
+        (B020,Nonfiction);
+        (B021,Fiction);
+        (B021,Philosophical);
+        (B022,PoliticalFiction);
+        (B022,Satire);
+        (B023,Fantasy);
+        (B023,Adventure);
+        (B024,Classic);
+        (B024,Romance);
+        (B025,Fiction);
+        (B025,Adventure);
+        (B026,ScienceFiction);
+        (B027,ScienceFiction);
+        (B028,Fantasy);
+        (B028,Adventure);
+        (B029,Horror);
+        (B029,Thriller);
+        (B030,LiteraryFiction);
+        (B030,Classic)}
+    HasInterest = {
+        (B001,SpaceMission);
+        (B001,FirstContact);
+        (B001,Biology);
+        (B001,Engineering);
+        (B002,Melancholy);
+        (B002,Decadence);
+        (B002,Aesthetics);
+        (B002,UrbanLife);
+        (B003,Surveillance);
+        (B003,Totalitarianism);
+        (B003,Politics);
+        (B004,Alienation);
+        (B004,Depression);
+        (B004,Identity);
+        (B005,Loneliness);
+        (B005,UnrequitedLove);
+        (B005,UrbanLife);
+        (B006,ScientificAmbition);
+        (B006,ArtificialLife);
+        (B006,Alienation);
+        (B007,WritingAdvice);
+        (B007,Solitude);
+        (B007,Creativity);
+        (B008,UnrequitedLove);
+        (B008,Melancholy);
+        (B008,Nature);
+        (B008,Depression);
+        (B009,Depression);
+        (B009,Bullying);
+        (B009,Loneliness);
+        (B010,Politics);
+        (B010,Economics);
+        (B010,Society);
+        (B010,ClassStruggle);
+        (B031,Friendship);
+        (B031,Loneliness);
+        (B031,AmericanDream);
+        (B011,Ethics);
+        (B011,HumanNature);
+        (B011,Purpose);
+        (B011,Identity);
+        (B012,Science);
+        (B012,Technology);
+        (B012,SpaceMission);
+        (B013,Psychology);
+        (B013,Economics);
+        (B013,HumanNature);
+        (B014,Politics);
+        (B014,Society);
+        (B014,Technology);
+        (B014,Surveillance);
+        (B015,Mythology);
+        (B015,Magic);
+        (B015,Friendship);
+        (B015,Imagination);
+        (B016,Survival);
+        (B016,Nature);
+        (B016,Solitude);
+        (B016,Identity);
+        (B017,PersonalGrowth);
+        (B017,Purpose);
+        (B017,Psychology);
+        (B017,Perseverance);
+        (B018,Suspense);
+        (B018,Psychology);
+        (B018,Ethics);
+        (B019,Ethics);
+        (B019,Psychology);
+        (B019,Alienation);
+        (B019,Society);
+        (B020,Ethics);
+        (B020,Purpose);
+        (B020,PersonalGrowth);
+        (B020,HumanNature);
+        (B021,Friendship);
+        (B021,Imagination);
+        (B022,Politics);
+        (B022,Society);
+        (B023,Friendship);
+        (B023,Mythology);
+        (B024,Relationships);
+        (B024,Society);
+        (B025,PersonalGrowth);
+        (B025,Purpose);
+        (B026,Politics);
+        (B026,Ecology);
+        (B026,Technology);
+        (B027,Science);
+        (B027,Technology);
+        (B027,Survival);
+        (B028,Magic);
+        (B028,Friendship);
+        (B029,Psychology);
+        (B029,Suspense);
+        (B030,Nature);
+        (B030,Perseverance)}
+    WrittenBy = {
+        (B001,AndyWeir);
+        (B002,CharlesBaudelaire);
+        (B003,GeorgeOrwell);
+        (B004,OsamuDazai);
+        (B005,FyodorDostoevsky);
+        (B006,MaryShelley);
+        (B007,RainerMariaRilke);
+        (B008,JohannWolfgangVonGoethe);
+        (B009,JayAsher);
+        (B010,KarlMarx);
+        (B010,FriedrichEngels);
+        (B031,JohnSteinbeck);
+        (B011,JosteinGaarder);
+        (B012,StephenHawking);
+        (B013,DanielKahneman);
+        (B014,AldousHuxley);
+        (B015,RickRiordan);
+        (B016,JonKrakauer);
+        (B017,JamesClear);
+        (B018,AgathaChristie);
+        (B019,FyodorDostoevsky);
+        (B020,MarcusAurelius);
+        (B021,AntoineDeSaintExupery);
+        (B022,GeorgeOrwell);
+        (B023,JRRTolkien);
+        (B024,JaneAusten);
+        (B025,PauloCoelho);
+        (B026,FrankHerbert);
+        (B027,AndyWeir);
+        (B028,JKRowling);
+        (B029,StephenKing);
+        (B030,ErnestHemingway)}
+    AvailableIn = {
+        (B001,English);
+        (B001,French);
+        (B001,German);
+        (B002,English);
+        (B002,French);
+        (B002,German);
+        (B003,English);
+        (B003,French);
+        (B003,German);
+        (B004,English);
+        (B004,French);
+        (B004,German);
+        (B005,English);
+        (B005,French);
+        (B005,German);
+        (B006,English);
+        (B006,French);
+        (B006,German);
+        (B007,English);
+        (B007,French);
+        (B007,German);
+        (B008,English);
+        (B008,French);
+        (B008,German);
+        (B009,English);
+        (B009,French);
+        (B009,German);
+        (B010,English);
+        (B010,French);
+        (B010,German);
+        (B031,English);
+        (B031,French);
+        (B031,German);
+        (B011,English);
+        (B011,French);
+        (B011,German);
+        (B012,English);
+        (B012,French);
+        (B012,German);
+        (B012,Hindi);
+        (B013,English);
+        (B013,French);
+        (B013,German);
+        (B014,English);
+        (B014,French);
+        (B014,German);
+        (B015,English);
+        (B015,French);
+        (B015,German);
+        (B016,English);
+        (B016,French);
+        (B016,German);
+        (B017,English);
+        (B017,French);
+        (B017,German);
+        (B017,Hindi);
+        (B018,English);
+        (B018,French);
+        (B018,German);
+        (B019,English);
+        (B019,French);
+        (B019,German);
+        (B020,English);
+        (B020,French);
+        (B020,German);
+        (B021,English);
+        (B021,French);
+        (B021,German);
+        (B022,English);
+        (B022,French);
+        (B022,German);
+        (B023,English);
+        (B023,French);
+        (B023,German);
+        (B024,English);
+        (B024,French);
+        (B024,German);
+        (B025,English);
+        (B025,French);
+        (B025,Hindi);
+        (B026,English);
+        (B026,French);
+        (B026,German);
+        (B027,English);
+        (B027,French);
+        (B027,German);
+        (B028,English);
+        (B028,French);
+        (B028,German);
+        (B029,English);
+        (B029,French);
+        (B029,German);
+        (B030,English);
+        (B030,French);
+        (B030,German)}
+    BookLevel = {
+        (B001,Intermediate);
+        (B002,Advanced);
+        (B003,Intermediate);
+        (B004,Intermediate);
+        (B005,Intermediate);
+        (B006,Advanced);
+        (B007,Intermediate);
+        (B008,Intermediate);
+        (B009,Beginner);
+        (B010,Intermediate);
+        (B031,Intermediate);
+        (B011,Intermediate);
+        (B012,Advanced);
+        (B013,Advanced);
+        (B014,Intermediate);
+        (B015,Beginner);
+        (B016,Intermediate);
+        (B017,Beginner);
+        (B018,Intermediate);
+        (B019,Advanced);
+        (B020,Advanced);
+        (B021,Beginner);
+        (B022,Intermediate);
+        (B023,Intermediate);
+        (B024,Intermediate);
+        (B025,Beginner);
+        (B026,Advanced);
+        (B027,Intermediate);
+        (B028,Beginner);
+        (B029,Advanced);
+        (B030,Intermediate)}
+    BookLength = {
+        (B001,Long);
+        (B002,Medium);
+        (B003,Long);
+        (B004,Short);
+        (B005,Short);
+        (B006,Medium);
+        (B007,Short);
+        (B008,Short);
+        (B009,Medium);
+        (B010,Short);
+        (B031,Short);
+        (B011,Long);
+        (B012,Medium);
+        (B013,Long);
+        (B014,Medium);
+        (B015,Medium);
+        (B016,Medium);
+        (B017,Medium);
+        (B018,Medium);
+        (B019,Long);
+        (B020,Short);
+        (B021,Short);
+        (B022,Short);
+        (B023,Long);
+        (B024,Long);
+        (B025,Medium);
+        (B026,Long);
+        (B027,Long);
+        (B028,Long);
+        (B029,Long);
+        (B030,Short)}
+    AvailableInFormat = {
+        (B001,Print);
+        (B001,Ebook);
+        (B001,Audiobook);
+        (B002,Print);
+        (B002,Ebook);
+        (B002,Audiobook);
+        (B003,Print);
+        (B003,Ebook);
+        (B003,Audiobook);
+        (B004,Print);
+        (B004,Ebook);
+        (B005,Print);
+        (B005,Ebook);
+        (B005,Audiobook);
+        (B006,Print);
+        (B006,Ebook);
+        (B006,Audiobook);
+        (B007,Print);
+        (B007,Ebook);
+        (B007,Audiobook);
+        (B008,Print);
+        (B008,Ebook);
+        (B008,Audiobook);
+        (B009,Print);
+        (B009,Ebook);
+        (B009,Audiobook);
+        (B010,Print);
+        (B010,Ebook);
+        (B010,Audiobook);
+        (B031,Print);
+        (B031,Ebook);
+        (B031,Audiobook);
+        (B011,Print);
+        (B011,Ebook);
+        (B011,Audiobook);
+        (B012,Print);
+        (B012,Ebook);
+        (B012,Audiobook);
+        (B013,Print);
+        (B013,Ebook);
+        (B013,Audiobook);
+        (B014,Print);
+        (B014,Ebook);
+        (B014,Audiobook);
+        (B015,Print);
+        (B015,Ebook);
+        (B015,Audiobook);
+        (B016,Print);
+        (B016,Ebook);
+        (B016,Audiobook);
+        (B017,Print);
+        (B017,Ebook);
+        (B017,Audiobook);
+        (B018,Print);
+        (B018,Ebook);
+        (B018,Audiobook);
+        (B019,Print);
+        (B019,Ebook);
+        (B019,Audiobook);
+        (B020,Print);
+        (B020,Ebook);
+        (B020,Audiobook);
+        (B021,Print);
+        (B021,Ebook);
+        (B021,Audiobook);
+        (B022,Print);
+        (B022,Ebook);
+        (B022,Audiobook);
+        (B023,Print);
+        (B023,Ebook);
+        (B023,Audiobook);
+        (B024,Print);
+        (B024,Ebook);
+        (B024,Audiobook);
+        (B025,Print);
+        (B025,Ebook);
+        (B025,Audiobook);
+        (B026,Print);
+        (B026,Ebook);
+        (B026,Audiobook);
+        (B027,Print);
+        (B027,Ebook);
+        (B027,Audiobook);
+        (B028,Print);
+        (B028,Ebook);
+        (B028,Audiobook);
+        (B029,Print);
+        (B029,Ebook);
+        (B030,Print);
+        (B030,Ebook);
+        (B030,Audiobook)}
+    BookAgeClass = {
+        (B001,Age12Plus);
+        (B002,Age16Plus);
+        (B003,Age16Plus);
+        (B004,Age16Plus);
+        (B005,Age12Plus);
+        (B006,Age12Plus);
+        (B007,AllAges);
+        (B008,Age16Plus);
+        (B009,Age16Plus);
+        (B010,Age12Plus);
+        (B031,Age12Plus);
+        (B011,Age12Plus);
+        (B012,Age12Plus);
+        (B013,Age16Plus);
+        (B014,Age16Plus);
+        (B015,AllAges);
+        (B016,Age12Plus);
+        (B017,AllAges);
+        (B018,Age12Plus);
+        (B019,Age16Plus);
+        (B020,Age12Plus);
+        (B021,AllAges);
+        (B022,Age12Plus);
+        (B023,Age12Plus);
+        (B024,Age12Plus);
+        (B025,Age12Plus);
+        (B026,Age16Plus);
+        (B027,Age12Plus);
+        (B028,AllAges);
+        (B029,Age18Plus);
+        (B030,Age12Plus)}
+    HasContentTag = {
+        (B003,ViolenceTag);
+        (B006,ViolenceTag);
+        (B006,HorrorTag);
+        (B009,ViolenceTag);
+        (B009,StrongLanguageTag);
+        (B031,ViolenceTag);
+        (B031,StrongLanguageTag);
+        (B014,StrongLanguageTag);
+        (B018,ViolenceTag);
+        (B019,ViolenceTag);
+        (B022,ViolenceTag);
+        (B023,ViolenceTag);
+        (B026,ViolenceTag);
+        (B027,StrongLanguageTag);
+        (B029,ViolenceTag);
+        (B029,HorrorTag);
+        (B030,ViolenceTag)}
+    RelatedTopic = {
+        (Engineering,Technology);
+        (ArtificialLife,Technology);
+        (SpaceMission,Technology);
+        (Surveillance,Technology);
+        (Biology,Education);
+        (Economics,Education);
+        (Science,Education);
+        (WritingAdvice,Education);
+        (Depression,MentalHealth);
+        (Loneliness,MentalHealth);
+        (Alienation,MentalHealth);
+        (Melancholy,MentalHealth);
+        (Bullying,MentalHealth);
+        (Solitude,MentalHealth);
+        (Psychology,MentalHealth);
+        (Identity,SelfDiscovery);
+        (Purpose,SelfDiscovery);
+        (PersonalGrowth,SelfDiscovery);
+        (Creativity,SelfDiscovery)}
+
+    AgeClassAllows = {
+        (AllAges,Under12); (AllAges,To15); (AllAges,To17); (AllAges,Adult18Plus);
+        (Age12Plus,To15); (Age12Plus,To17); (Age12Plus,Adult18Plus);
+        (Age16Plus,To17); (Age16Plus,Adult18Plus);
+        (Age18Plus,Adult18Plus)
+    }
+}
+
+theory T : V {
+    // Data integrity retained from the Rules 1–12 model.
+    !b : ?g : HasGenre(b,g).
+    !b : ?a : WrittenBy(b,a).
+
+    // Rules 1–4: genres and primary-genre handling.
+    !u b : GenreMatch(u,b) <=> (?g : LikesGenre(u,g) & HasGenre(b,g)).
+    !u b g : MatchedGenre(u,b,g) <=> (LikesGenre(u,g) & HasGenre(b,g)).
+    !u[User] b[Book] : GenreMatchCount(u,b) = #{g[Genre] : MatchedGenre(u,b,g)}.
+    !u g : PrimaryGenre(u,g) => LikesGenre(u,g).
+    !u g h : (PrimaryGenre(u,g) & PrimaryGenre(u,h)) => g = h.
+    !u b : PrimaryGenreMatch(u,b) <=> (?g : PrimaryGenre(u,g) & HasGenre(b,g)).
+    !u b : SecondaryGenreMatch(u,b) <=> (GenreMatch(u,b) & ~PrimaryGenreMatch(u,b)).
+    !u b : MultiGenreMatch(u,b) <=> (?g1 g2 : g1 ~= g2 & MatchedGenre(u,b,g1) & MatchedGenre(u,b,g2)).
+
+    // Rules 5–8: direct and taxonomy-based interest matches, counted by distinct interest.
+    !u b i : MatchedInterest(u,b,i) <=> (LikesInterest(u,i) & (HasInterest(b,i) | (?t : HasInterest(b,t) & RelatedTopic(t,i)))).
+    !u b : InterestMatch(u,b) <=> (?i : MatchedInterest(u,b,i)).
+    !u[User] b[Book] : InterestMatchCount(u,b) = #{i[Interest] : MatchedInterest(u,b,i)}.
+    !u b : MultiInterestMatch(u,b) <=> (?i1 i2 : i1 ~= i2 & MatchedInterest(u,b,i1) & MatchedInterest(u,b,i2)).
+    !u b : (LikesInterest(u,Technology) & (?t : HasInterest(b,t) & RelatedTopic(t,Technology))) => MatchedInterest(u,b,Technology).
+    !u b : (LikesInterest(u,Education) & (?t : HasInterest(b,t) & RelatedTopic(t,Education))) => MatchedInterest(u,b,Education).
+
+    // Rules 9–11: preferred authors and author/genre combination.
+    !u b : AuthorMatch(u,b) <=> (?a : PrefersAuthor(u,a) & WrittenBy(b,a)).
+    !u b a : MatchedAuthor(u,b,a) <=> (PrefersAuthor(u,a) & WrittenBy(b,a)).
+    !u b : MultiAuthorMatch(u,b) <=> (?a1 a2 : a1 ~= a2 & MatchedAuthor(u,b,a1) & MatchedAuthor(u,b,a2)).
+    !u b : AuthorGenreMatch(u,b) <=> (AuthorMatch(u,b) & GenreMatch(u,b)).
+
+    // Rule 12: an empty genre preference is treated as a satisfied criterion.
+    !u : NoGenrePreference(u) <=> ~(?g : LikesGenre(u,g)).
+    !u b : GenreSatisfied(u,b) <=> (GenreMatch(u,b) | NoGenrePreference(u)).
+
+    // Rules 13–14: a match on any selected language.
+    !u b : LanguageMatch(u,b) <=> (?l : PrefersLanguage(u,l) & AvailableIn(b,l)).
+    // Rules 15–17: general reading-level equality (including Beginner and Advanced).
+    !u b : LevelMatch(u,b) <=> (?r : ReadingLevelOf(u,r) & BookLevel(b,r)).
+    // Rules 18–20: general length equality (including Short and Long).
+    !u b : LengthMatch(u,b) <=> (?k : PrefersLength(u,k) & BookLength(b,k)).
+    // Rule 24: any selected format that the book supports.
+    !u b : FormatMatch(u,b) <=> (?f : PrefersFormat(u,f) & AvailableInFormat(b,f)).
+
+    // Rules 21–22: age suitability and exactly one age class per book.
+    !u : ?g : UserAgeGroup(u,g).
+    !u g h : (UserAgeGroup(u,g) & UserAgeGroup(u,h)) => g = h.
+    !b : ?c : BookAgeClass(b,c).
+    !b c d : (BookAgeClass(b,c) & BookAgeClass(b,d)) => c = d.
+    !u b : AgeSuitable(u,b) <=> (?g c : UserAgeGroup(u,g) & BookAgeClass(b,c) & AgeClassAllows(c,g)).
+    // Rule 23: rejected tags and age incompatibility are hard exclusions.
+    !u b : ContentExcluded(u,b) <=> ((?t : RejectsContent(u,t) & HasContentTag(b,t)) | (?g c : UserAgeGroup(u,g) & BookAgeClass(b,c) & ~AgeClassAllows(c,g))).
+
+    // Rules 25–28: hard exclusions; Rule 29: mandatory criteria and eligibility.
+    {
+        // Rule 25: previously read.
+        !u b : ExcludedByRead(u,b) <- HasRead(u,b).
+        // Rule 26: explicitly disliked book.
+        !u b : ExcludedByDislikedBook(u,b) <- DislikesBook(u,b).
+        // Rule 27: any disliked genre on the book.
+        !u b : ExcludedByGenre(u,b) <- ?g : DislikesGenre(u,g) & HasGenre(b,g).
+        // Rule 28: any excluded author of the book.
+        !u b : ExcludedByAuthor(u,b) <- ?a : ExcludesAuthor(u,a) & WrittenBy(b,a).
+        !u b : Excluded(u,b) <- ExcludedByRead(u,b).
+        !u b : Excluded(u,b) <- ExcludedByDislikedBook(u,b).
+        !u b : Excluded(u,b) <- ExcludedByGenre(u,b).
+        !u b : Excluded(u,b) <- ExcludedByAuthor(u,b).
+        !u b : Excluded(u,b) <- ContentExcluded(u,b).
+        // Rule 29: map upstream matches to criteria and check all mandatory criteria.
+        !u b : CriterionMatched(u,b,GenreCrit) <- GenreSatisfied(u,b).
+        !u b : CriterionMatched(u,b,InterestCrit) <- InterestMatch(u,b).
+        !u b : CriterionMatched(u,b,AuthorCrit) <- AuthorMatch(u,b).
+        !u b : CriterionMatched(u,b,LanguageCrit) <- LanguageMatch(u,b).
+        !u b : CriterionMatched(u,b,LevelCrit) <- LevelMatch(u,b).
+        !u b : CriterionMatched(u,b,LengthCrit) <- LengthMatch(u,b).
+        !u b : CriterionMatched(u,b,FormatCrit) <- FormatMatch(u,b).
+        !u b : MandatorySatisfied(u,b) <- !c : MandatoryCriterion(u,c) => CriterionMatched(u,b,c).
+        !u b : Eligible(u,b) <- ~Excluded(u,b) & MandatorySatisfied(u,b).
+
+        // Rules 30–31: minimum threshold and distinct criterion count.
+        !u[User] b[Book] n[Count] : MatchCount(u,b) = n <- n = #{c[Criterion] : CriterionMatched(u,b,c)}.
+        !u b : MeetsMinThreshold(u,b) <- MatchCount(u,b) >= 2.
+        // Rule 33: high-match threshold and recommendation.
+        !u b : MeetsHighThreshold(u,b) <- MatchCount(u,b) >= 4.
+        !u b : MeetsHighThreshold(u,b) <- MatchCount(u,b) >= 3 & PrimaryGenreMatch(u,b).
+        !u b : HighMatchRecommendation(u,b) <- Eligible(u,b) & MeetsHighThreshold(u,b).
+        // Rule 34: alternatives only when no high-match recommendation exists.
+        !u b : AlternativeRecommendation(u,b) <- Eligible(u,b) & MeetsMinThreshold(u,b) & ~MeetsHighThreshold(u,b) & ~(?b2 : HighMatchRecommendation(u,b2)).
+        // Rule 32: final recommendation condition.
+        !u b : Recommended(u,b) <- HighMatchRecommendation(u,b).
+        !u b : Recommended(u,b) <- AlternativeRecommendation(u,b).
+        // Rules 35–36: criterion explanations and explicit no-result outcome.
+        !u b c : RecommendationReason(u,b,c) <- Recommended(u,b) & CriterionMatched(u,b,c).
+        !u : NoRecommendation(u) <- ~(?b : Recommended(u,b)).
+    }
+}
+
+procedure main() {
+    model = modelexpand(T, S)
+    printmodels(model)
+}
