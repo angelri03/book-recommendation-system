@@ -1,0 +1,54 @@
+Warning: Verifying and/or autocompleting structure S
+% Specialising partially instantiated calls to xsb_configuration/2
+Number of models: 1
+Model 1
+=======
+structure  : V {
+  Author = { "AgathaChristie"; "AldousHuxley"; "DanielKahneman"; "FyodorDostoevsky"; "JamesClear"; "JonKrakauer"; "JosteinGaarder"; "MarcusAurelius"; "RickRiordan"; "StephenHawking" }
+  Book = { "B011"; "B012"; "B013"; "B014"; "B015"; "B016"; "B017"; "B018"; "B019"; "B020" }
+  Count = { 0..7 }
+  Criterion = { "AuthorCrit"; "FormatCrit"; "GenreCrit"; "InterestCrit"; "LanguageCrit"; "LengthCrit"; "LevelCrit" }
+  Genre = { "Adventure"; "Classic"; "Dystopian"; "Fantasy"; "Fiction"; "LiteraryFiction"; "Mystery"; "Nonfiction"; "Philosophical"; "PoliticalFiction"; "ScienceFiction"; "Thriller"; "YoungAdult" }
+  User = { "UserE"; "UserF"; "UserG" }
+  AgeSuitable = { "UserE","B011"; "UserE","B012"; "UserE","B013"; "UserE","B014"; "UserE","B015"; "UserE","B016"; "UserE","B017"; "UserE","B018"; "UserE","B019"; "UserE","B020"; "UserF","B011"; "UserF","B012"; "UserF","B013"; "UserF","B014"; "UserF","B015"; "UserF","B016"; "UserF","B017"; "UserF","B018"; "UserF","B019"; "UserF","B020"; "UserG","B015"; "UserG","B017" }
+  AlternativeRecommendation = { "UserF","B012"; "UserF","B017" }
+  AuthorMatch = { "UserE","B019" }
+  ContentExcluded = { "UserG","B018"; "UserG","B019" }
+  CriterionMatched = { "UserE","B011","FormatCrit"; "UserE","B011","GenreCrit"; "UserE","B011","InterestCrit"; "UserE","B011","LanguageCrit"; "UserE","B014","FormatCrit"; "UserE","B014","GenreCrit"; "UserE","B014","InterestCrit"; "UserE","B014","LanguageCrit"; "UserE","B014","LengthCrit"; "UserE","B014","LevelCrit"; "UserE","B018","FormatCrit"; "UserE","B018","GenreCrit"; "UserE","B018","InterestCrit"; "UserE","B018","LanguageCrit"; "UserE","B018","LengthCrit"; "UserE","B018","LevelCrit"; "UserE","B019","AuthorCrit"; "UserE","B019","FormatCrit"; "UserE","B019","GenreCrit"; "UserE","B019","InterestCrit"; "UserE","B019","LanguageCrit"; "UserE","B019","LevelCrit"; "UserE","B020","FormatCrit"; "UserE","B020","GenreCrit"; "UserE","B020","InterestCrit"; "UserE","B020","LanguageCrit"; "UserE","B020","LevelCrit"; "UserF","B012","GenreCrit"; "UserF","B012","InterestCrit"; "UserF","B012","LanguageCrit"; "UserF","B016","GenreCrit"; "UserF","B016","InterestCrit"; "UserF","B017","GenreCrit"; "UserF","B017","InterestCrit"; "UserF","B017","LanguageCrit"; "UserG","B015","FormatCrit"; "UserG","B015","GenreCrit" }
+  DislikesBook = { "UserE","B014" }
+  DislikesGenre = { "UserE","Mystery" }
+  Eligible = { "UserE","B020"; "UserF","B012"; "UserF","B017" }
+  Excluded = { "UserE","B011"; "UserE","B014"; "UserE","B018"; "UserE","B019"; "UserG","B011"; "UserG","B012"; "UserG","B013"; "UserG","B014"; "UserG","B015"; "UserG","B016"; "UserG","B018"; "UserG","B019"; "UserG","B020" }
+  ExcludedByAuthor = { "UserE","B019" }
+  ExcludedByDislikedBook = { "UserE","B014" }
+  ExcludedByGenre = { "UserE","B018" }
+  ExcludedByRead = { "UserE","B011"; "UserG","B015" }
+  ExcludesAuthor = { "UserE","FyodorDostoevsky" }
+  FormatMatch = { "UserE","B011"; "UserE","B014"; "UserE","B018"; "UserE","B019"; "UserE","B020"; "UserG","B015" }
+  GenreMatch = { "UserE","B011"; "UserE","B014"; "UserE","B018"; "UserE","B019"; "UserE","B020"; "UserF","B012"; "UserF","B016"; "UserF","B017"; "UserG","B015" }
+  HasGenre = { "B011","Fiction"; "B011","Philosophical"; "B012","Nonfiction"; "B013","Nonfiction"; "B014","Dystopian"; "B014","PoliticalFiction"; "B014","ScienceFiction"; "B015","Adventure"; "B015","Fantasy"; "B015","YoungAdult"; "B016","Adventure"; "B016","Nonfiction"; "B017","Nonfiction"; "B018","Mystery"; "B018","Thriller"; "B019","Classic"; "B019","LiteraryFiction"; "B019","Philosophical"; "B020","Classic"; "B020","Nonfiction"; "B020","Philosophical" }
+  HasRead = { "UserE","B011"; "UserG","B015" }
+  HighMatchRecommendation = { "UserE","B020" }
+  InterestMatch = { "UserE","B011"; "UserE","B014"; "UserE","B018"; "UserE","B019"; "UserE","B020"; "UserF","B012"; "UserF","B016"; "UserF","B017" }
+  LanguageMatch = { "UserE","B011"; "UserE","B014"; "UserE","B018"; "UserE","B019"; "UserE","B020"; "UserF","B012"; "UserF","B017" }
+  LengthMatch = { "UserE","B014"; "UserE","B018" }
+  LevelMatch = { "UserE","B014"; "UserE","B018"; "UserE","B019"; "UserE","B020" }
+  MandatoryCriterion = { "UserE","LanguageCrit"; "UserF","LanguageCrit"; "UserG","GenreCrit"; "UserG","LanguageCrit" }
+  MandatorySatisfied = { "UserE","B011"; "UserE","B014"; "UserE","B018"; "UserE","B019"; "UserE","B020"; "UserF","B012"; "UserF","B017" }
+  MeetsHighThreshold = { "UserE","B011"; "UserE","B014"; "UserE","B018"; "UserE","B019"; "UserE","B020" }
+  MeetsMinThreshold = { "UserE","B011"; "UserE","B014"; "UserE","B018"; "UserE","B019"; "UserE","B020"; "UserF","B012"; "UserF","B016"; "UserF","B017"; "UserG","B015" }
+  NoRecommendation = { "UserG" }
+  PrimaryGenreMatch = { "UserE","B011"; "UserE","B019"; "UserE","B020" }
+  RecommendationReason = { "UserE","B020","FormatCrit"; "UserE","B020","GenreCrit"; "UserE","B020","InterestCrit"; "UserE","B020","LanguageCrit"; "UserE","B020","LevelCrit"; "UserF","B012","GenreCrit"; "UserF","B012","InterestCrit"; "UserF","B012","LanguageCrit"; "UserF","B017","GenreCrit"; "UserF","B017","InterestCrit"; "UserF","B017","LanguageCrit" }
+  Recommended = { "UserE","B020"; "UserF","B012"; "UserF","B017" }
+  WrittenBy = { "B011","JosteinGaarder"; "B012","StephenHawking"; "B013","DanielKahneman"; "B014","AldousHuxley"; "B015","RickRiordan"; "B016","JonKrakauer"; "B017","JamesClear"; "B018","AgathaChristie"; "B019","FyodorDostoevsky"; "B020","MarcusAurelius" }
+  AuthorCrit = "AuthorCrit"
+  FormatCrit = "FormatCrit"
+  GenreCrit = "GenreCrit"
+  InterestCrit = "InterestCrit"
+  LanguageCrit = "LanguageCrit"
+  LengthCrit = "LengthCrit"
+  LevelCrit = "LevelCrit"
+  MatchCount = { "UserE","B011"->4; "UserE","B012"->0; "UserE","B013"->0; "UserE","B014"->6; "UserE","B015"->0; "UserE","B016"->0; "UserE","B017"->0; "UserE","B018"->6; "UserE","B019"->6; "UserE","B020"->5; "UserF","B011"->0; "UserF","B012"->3; "UserF","B013"->0; "UserF","B014"->0; "UserF","B015"->0; "UserF","B016"->2; "UserF","B017"->3; "UserF","B018"->0; "UserF","B019"->0; "UserF","B020"->0; "UserG","B011"->0; "UserG","B012"->0; "UserG","B013"->0; "UserG","B014"->0; "UserG","B015"->2; "UserG","B016"->0; "UserG","B017"->0; "UserG","B018"->0; "UserG","B019"->0; "UserG","B020"->0 }
+}
+
