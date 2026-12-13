@@ -1,0 +1,298 @@
+// BookWise - Member 3 (Arjun)
+// Rules 25-36: Exclusions, eligibility, thresholds, recommendations and explanations
+// IDP3 model
+
+vocabulary V {
+    type User
+    type Book
+    type Genre
+    type Author
+    type Criterion
+    type Count isa int
+
+    // Criterion constants (suffixed with Crit to stay distinct from type names)
+    GenreCrit    : Criterion
+    InterestCrit : Criterion
+    AuthorCrit   : Criterion
+    LanguageCrit : Criterion
+    LevelCrit    : Criterion
+    LengthCrit   : Criterion
+    FormatCrit   : Criterion
+
+    // ---- Book facts needed for Rules 27-28 ----
+    HasGenre(Book, Genre)
+    WrittenBy(Book, Author)
+
+    // ---- Upstream match & suitability relations (from Rules 1-24) ----
+    GenreMatch(User, Book)
+    PrimaryGenreMatch(User, Book)
+    InterestMatch(User, Book)
+    AuthorMatch(User, Book)
+    LanguageMatch(User, Book)
+    LevelMatch(User, Book)
+    LengthMatch(User, Book)
+    FormatMatch(User, Book)
+    AgeSuitable(User, Book)
+    ContentExcluded(User, Book)
+
+    // ---- User exclusion & mandatory inputs (Rules 25-29) ----
+    HasRead(User, Book)
+    DislikesBook(User, Book)
+    DislikesGenre(User, Genre)
+    ExcludesAuthor(User, Author)
+    MandatoryCriterion(User, Criterion)
+
+    // ---- Derived relations: Rules 25-28 (exclusions) ----
+    ExcludedByRead(User, Book)
+    ExcludedByDislikedBook(User, Book)
+    ExcludedByGenre(User, Book)
+    ExcludedByAuthor(User, Book)
+    Excluded(User, Book)
+
+    // ---- Derived relations: Rule 29 (mandatory validation & eligibility) ----
+    CriterionMatched(User, Book, Criterion)
+    MandatorySatisfied(User, Book)
+    Eligible(User, Book)
+
+    // ---- Derived relations: Rules 30-31 (combined matching & thresholds) ----
+    MatchCount(User, Book) : Count
+    MeetsMinThreshold(User, Book)
+    MeetsHighThreshold(User, Book)
+
+    // ---- Derived relations: Rules 32-36 (recommendations, explanations, no-result) ----
+    HighMatchRecommendation(User, Book)
+    AlternativeRecommendation(User, Book)
+    Recommended(User, Book)
+    RecommendationReason(User, Book, Criterion)
+    NoRecommendation(User)
+}
+
+
+structure S : V {
+
+    // --------------------------------
+    // TEST USERS (see tests/arjun_scenarios.md)
+    // --------------------------------
+    // UserE: Exclusions remove strong matches; B020 remains HighMatchRecommendation
+    // UserF: No book reaches high-match threshold; mandatory Language filters to AlternativeRecommendation
+    // UserG: Strict restrictions leave no qualifying book -> NoRecommendation(UserG)
+
+    User = {UserE; UserF; UserG}
+
+    Count = {0..7}
+
+    Book = {
+        B011; B012; B013; B014; B015;
+        B016; B017; B018; B019; B020
+    }
+
+    Genre = {
+        Adventure; Classic; Dystopian; Fantasy;
+        Fiction; LiteraryFiction; Mystery; Nonfiction;
+        Philosophical; PoliticalFiction; ScienceFiction;
+        Thriller; YoungAdult
+    }
+
+    Author = {
+        AgathaChristie; AldousHuxley; DanielKahneman;
+        FyodorDostoevsky; JamesClear; JonKrakauer;
+        JosteinGaarder; MarcusAurelius; RickRiordan;
+        StephenHawking
+    }
+
+    Criterion = {
+        GenreCrit; InterestCrit; AuthorCrit;
+        LanguageCrit; LevelCrit; LengthCrit; FormatCrit
+    }
+
+    // Constant interpretations
+    GenreCrit    = GenreCrit
+    InterestCrit = InterestCrit
+    AuthorCrit   = AuthorCrit
+    LanguageCrit = LanguageCrit
+    LevelCrit    = LevelCrit
+    LengthCrit   = LengthCrit
+    FormatCrit   = FormatCrit
+
+
+    // --------------------------------
+    // BOOK FACTS (database/books_arjun.json)
+    // --------------------------------
+
+    HasGenre = {
+        (B011,Philosophical); (B011,Fiction);
+        (B012,Nonfiction);
+        (B013,Nonfiction);
+        (B014,Dystopian); (B014,PoliticalFiction); (B014,ScienceFiction);
+        (B015,Fantasy); (B015,Adventure); (B015,YoungAdult);
+        (B016,Nonfiction); (B016,Adventure);
+        (B017,Nonfiction);
+        (B018,Mystery); (B018,Thriller);
+        (B019,LiteraryFiction); (B019,Classic); (B019,Philosophical);
+        (B020,Philosophical); (B020,Classic); (B020,Nonfiction)
+    }
+
+    WrittenBy = {
+        (B011,JosteinGaarder);
+        (B012,StephenHawking);
+        (B013,DanielKahneman);
+        (B014,AldousHuxley);
+        (B015,RickRiordan);
+        (B016,JonKrakauer);
+        (B017,JamesClear);
+        (B018,AgathaChristie);
+        (B019,FyodorDostoevsky);
+        (B020,MarcusAurelius)
+    }
+
+
+    // --------------------------------
+    // UPSTREAM MATCHES & SUITABILITY (simulated outputs of Rules 1-24 for test scenarios)
+    // --------------------------------
+
+    GenreMatch = {
+        (UserE,B011); (UserE,B014); (UserE,B018); (UserE,B019); (UserE,B020);
+        (UserF,B012); (UserF,B016); (UserF,B017);
+        (UserG,B015)
+    }
+
+    PrimaryGenreMatch = {
+        (UserE,B011); (UserE,B019); (UserE,B020)
+    }
+
+    InterestMatch = {
+        (UserE,B011); (UserE,B014); (UserE,B018); (UserE,B019); (UserE,B020);
+        (UserF,B012); (UserF,B016); (UserF,B017)
+    }
+
+    AuthorMatch = {
+        (UserE,B019)
+    }
+
+    LanguageMatch = {
+        (UserE,B011); (UserE,B014); (UserE,B018); (UserE,B019); (UserE,B020);
+        (UserF,B012); (UserF,B017)
+    }
+
+    LevelMatch = {
+        (UserE,B014); (UserE,B018); (UserE,B019); (UserE,B020)
+    }
+
+    LengthMatch = {
+        (UserE,B014); (UserE,B018)
+    }
+
+    FormatMatch = {
+        (UserE,B011); (UserE,B014); (UserE,B018); (UserE,B019); (UserE,B020);
+        (UserG,B015)
+    }
+
+    AgeSuitable = {
+        (UserE,B011); (UserE,B012); (UserE,B013); (UserE,B014); (UserE,B015);
+        (UserE,B016); (UserE,B017); (UserE,B018); (UserE,B019); (UserE,B020);
+        (UserF,B011); (UserF,B012); (UserF,B013); (UserF,B014); (UserF,B015);
+        (UserF,B016); (UserF,B017); (UserF,B018); (UserF,B019); (UserF,B020);
+        (UserG,B015); (UserG,B017)
+    }
+
+    ContentExcluded = {
+        (UserG,B018); (UserG,B019)
+    }
+
+
+    // --------------------------------
+    // USER EXCLUSIONS & MANDATORY CRITERIA (Rules 25-29)
+    // --------------------------------
+
+    HasRead = {
+        (UserE,B011);
+        (UserG,B015)
+    }
+
+    DislikesBook = {
+        (UserE,B014)
+    }
+
+    DislikesGenre = {
+        (UserE,Mystery)
+    }
+
+    ExcludesAuthor = {
+        (UserE,FyodorDostoevsky)
+    }
+
+    MandatoryCriterion = {
+        (UserE,LanguageCrit);
+        (UserF,LanguageCrit);
+        (UserG,GenreCrit); (UserG,LanguageCrit)
+    }
+}
+
+
+theory T : V {
+    // Stratified inductive definition block: IDP3 computes all derived relations
+    // directly from the input structure without searching over free symbols.
+    {
+        // RULE 25: PREVIOUSLY READ (HARD EXCLUSION)
+        !u b : ExcludedByRead(u,b) <- HasRead(u,b).
+
+        // RULE 26: DISLIKED BOOK
+        !u b : ExcludedByDislikedBook(u,b) <- DislikesBook(u,b).
+
+        // RULE 27: DISLIKED GENRE
+        !u b : ExcludedByGenre(u,b) <- ?g : DislikesGenre(u,g) & HasGenre(b,g).
+
+        // RULE 28: EXCLUDED AUTHOR
+        !u b : ExcludedByAuthor(u,b) <- ?a : ExcludesAuthor(u,a) & WrittenBy(b,a).
+
+        // COMBINED HARD EXCLUSION (Rules 21, 23, 25-28)
+        !u b : Excluded(u,b) <- ExcludedByRead(u,b).
+        !u b : Excluded(u,b) <- ExcludedByDislikedBook(u,b).
+        !u b : Excluded(u,b) <- ExcludedByGenre(u,b).
+        !u b : Excluded(u,b) <- ExcludedByAuthor(u,b).
+        !u b : Excluded(u,b) <- ContentExcluded(u,b).
+        !u b : Excluded(u,b) <- ~AgeSuitable(u,b).
+
+        // RULE 29: MANDATORY PREFERENCE VALIDATION & ELIGIBILITY
+        !u b : CriterionMatched(u,b,GenreCrit)    <- GenreMatch(u,b).
+        !u b : CriterionMatched(u,b,InterestCrit) <- InterestMatch(u,b).
+        !u b : CriterionMatched(u,b,AuthorCrit)   <- AuthorMatch(u,b).
+        !u b : CriterionMatched(u,b,LanguageCrit) <- LanguageMatch(u,b).
+        !u b : CriterionMatched(u,b,LevelCrit)    <- LevelMatch(u,b).
+        !u b : CriterionMatched(u,b,LengthCrit)   <- LengthMatch(u,b).
+        !u b : CriterionMatched(u,b,FormatCrit)   <- FormatMatch(u,b).
+
+        !u b : MandatorySatisfied(u,b) <- !c : MandatoryCriterion(u,c) => CriterionMatched(u,b,c).
+        !u b : Eligible(u,b) <- ~Excluded(u,b) & MandatorySatisfied(u,b).
+
+        // RULES 30-31: COMBINED PREFERENCE MATCHING & MINIMUM THRESHOLD
+        !u[User] b[Book] n[Count] : MatchCount(u,b) = n <- n = #{c[Criterion] : CriterionMatched(u,b,c)}.
+        !u b : MeetsMinThreshold(u,b) <- MatchCount(u,b) >= 2.
+
+        // RULE 33: HIGH-MATCH THRESHOLD & RECOMMENDATION
+        !u b : MeetsHighThreshold(u,b) <- MatchCount(u,b) >= 4.
+        !u b : MeetsHighThreshold(u,b) <- MatchCount(u,b) >= 3 & PrimaryGenreMatch(u,b).
+        !u b : HighMatchRecommendation(u,b) <- Eligible(u,b) & MeetsHighThreshold(u,b).
+
+        // RULE 34: ALTERNATIVE RECOMMENDATION
+        !u b : AlternativeRecommendation(u,b) <- Eligible(u,b) & MeetsMinThreshold(u,b)
+            & ~MeetsHighThreshold(u,b) & ~(?b2 : HighMatchRecommendation(u,b2)).
+
+        // RULE 32: FINAL RECOMMENDATION CONDITION
+        !u b : Recommended(u,b) <- HighMatchRecommendation(u,b).
+        !u b : Recommended(u,b) <- AlternativeRecommendation(u,b).
+
+        // RULE 35: RECOMMENDATION EXPLANATION
+        !u b c : RecommendationReason(u,b,c) <- Recommended(u,b) & CriterionMatched(u,b,c).
+
+        // RULE 36: NO RECOMMENDATION OUTCOME
+        !u : NoRecommendation(u) <- ~(?b : Recommended(u,b)).
+    }
+}
+
+
+procedure main() {
+    stdoptions.nbmodels = 2
+    model = modelexpand(T, S)
+    printmodels(model)
+}
