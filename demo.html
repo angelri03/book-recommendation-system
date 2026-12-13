@@ -60,7 +60,17 @@
     /* hero */
     .top {
       background: var(--ink);
-      color: #fff
+      color: #fff;
+      min-height: calc(100vh - 56px);
+      min-height: calc(100svh - 56px);
+      display: flex;
+      flex-direction: column
+    }
+
+    .top>.wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column
     }
 
     .bar {
@@ -91,7 +101,11 @@
     }
 
     .hero {
-      padding: 40px 0 0
+      padding: 40px 0 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start
     }
 
     .hero h1 {
@@ -134,7 +148,9 @@
     }
 
     .shelf-wrap {
-      margin-top: 44px
+      margin-top: auto;
+      padding-top: 44px;
+      width: 100%
     }
 
     .shelf {
@@ -346,6 +362,68 @@
 
     .actions .btn:not(.ghost):hover {
       background: var(--ink2)
+    }
+
+    /* sticky mini shelf */
+    .mini {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: flex-end;
+      gap: 18px;
+      background: var(--ink);
+      color: #fff;
+      padding: 14px 18px 0;
+      margin-bottom: 12px;
+      border-radius: 6px
+    }
+
+    .mini-shelf {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      border-bottom: 5px solid var(--brass);
+      padding-top: 6px
+    }
+
+    .ms {
+      flex: 1;
+      max-width: 16px;
+      min-width: 3px;
+      border-radius: 1px 1px 0 0;
+      transition: opacity .2s, transform .2s
+    }
+
+    .ms.hit {
+      transform: translateY(-4px);
+      box-shadow: inset 0 3px 0 var(--brass)
+    }
+
+    .ms.dim {
+      opacity: .22
+    }
+
+    .mini-count {
+      font-size: 13px;
+      color: #d5dbe8;
+      padding-bottom: 9px;
+      white-space: nowrap
+    }
+
+    @media(max-width:620px) {
+      .mini {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 10px
+      }
+
+      .mini-count {
+        padding-bottom: 0
+      }
     }
 
     /* picker */
@@ -686,7 +764,7 @@
         <a class="btn" href="#preferences">Choose preferences</a>
         <div class="shelf-wrap">
           <div class="shelf" id="shelf" aria-hidden="true"></div>
-          <div class="shelf-note" id="shelfCount" role="status"></div>
+          <div class="shelf-note" id="catalogNote"></div>
         </div>
       </div>
     </div>
@@ -699,8 +777,12 @@
           <div>
             <h2>What sounds like you?</h2>
           </div>
-          <p>Choose as much or as little as you like. Click an option to select it, click again to remove it. The shelf
-            above updates as you choose. Age and content limits are always respected.</p>
+          <p>Choose as much or as little as you like. Click an option to select it, click again to remove it. The bar
+            below shows how many books still fit as you choose. Age and content limits are always respected.</p>
+        </div>
+        <div class="mini">
+          <div class="mini-shelf" id="miniShelf" aria-hidden="true"></div>
+          <div class="mini-count" id="shelfCount" role="status"></div>
         </div>
         <div class="panel">
           <div class="row">
@@ -948,12 +1030,16 @@
       return { rec, high, excluded, mandatoryFails };
     }
     function buildShelf() {
-      $('shelf').innerHTML = BOOKS.map(b => { const h = { Short: 170, Medium: 205, Long: 240 }[b.length] || 200; const w = 32; return `<div class="spine dim" data-id="${b.book_id}" title="${esc(b.title)}" style="height:${h}px;width:${w}px;background:${color(b)}"><span>${esc(b.title.split(' (')[0])}</span></div>` }).join('');
+      $('shelf').innerHTML = BOOKS.map(b => { const h = { Short: 170, Medium: 205, Long: 240 }[b.length] || 200; const w = 32; return `<div class="spine" data-id="${b.book_id}" title="${esc(b.title)}" style="height:${h}px;width:${w}px;background:${color(b)}"><span>${esc(b.title.split(' (')[0])}</span></div>` }).join('');
+    }
+    function buildMini() {
+      $('miniShelf').innerHTML = BOOKS.map(b => `<div class="ms dim" data-id="${b.book_id}" title="${esc(b.title)}" style="height:${{ Short: 26, Medium: 34, Long: 42 }[b.length] || 34}px;background:${color(b)}"></div>`).join('');
+      $('catalogNote').textContent = 'The catalog has ' + BOOKS.length + ' books. Choose your preferences below to see which ones fit.';
     }
     function paintShelf() {
       const set = new Set(evaluate().rec.map(x => x.b.book_id));
-      document.querySelectorAll('.spine').forEach(s => { const hit = set.has(s.dataset.id); s.classList.toggle('hit', hit); s.classList.toggle('dim', !hit) });
-      $('shelfCount').textContent = set.size + ' of ' + BOOKS.length + ' books fit your choices right now.';
+      document.querySelectorAll('.ms').forEach(s => { const hit = set.has(s.dataset.id); s.classList.toggle('hit', hit); s.classList.toggle('dim', !hit) });
+      $('shelfCount').textContent = set.size + ' of ' + BOOKS.length + ' books fit';
     }
     function run() {
       const { rec, high, excluded, mandatoryFails } = evaluate();
@@ -974,7 +1060,7 @@
       chips('lengths', ['Short', 'Medium', 'Long']); chips('formats', vals('formats')); chips('age', AGE_OPTIONS); chips('rejects', REJECTS, 'exclude'); chips('mandatory', criteria);
       vals('genres').forEach(g => { const o = document.createElement('option'); o.value = g; o.textContent = g; $('primary').append(o) });
       $('primary').addEventListener('change', paintShelf);
-      buildShelf(); starter();
+      buildShelf(); buildMini(); starter();
     }
     $('discover').addEventListener('click', () => { run(); $('results').scrollIntoView({ behavior: 'smooth' }) });
     $('reset').addEventListener('click', reset);
