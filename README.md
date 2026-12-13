@@ -2,6 +2,8 @@
 
 BookWise is an ISAR academic project that combines preference matching, reading suitability, hard exclusions, and explainable recommendations in one IDP3 model.
 
+**Live demo:** [angelri03.github.io/book-recommendation-system/demo.html](https://angelri03.github.io/book-recommendation-system/demo.html)
+
 | Contributor | Rules | Focus |
 |---|---:|---|
 | Angel | 1–12 | Genres, interests, authors, primary genre, blank genre preference |
@@ -43,7 +45,7 @@ The app uses the same executable with profile facts substituted into a temporary
 
 ## Open the browser demo
 
-Open `demo.html` directly in a modern browser. It embeds all 31 JSON book records and reproduces the rule flow in browser JavaScript. It is an interactive demonstration and does not run IDP. Preferences, exclusions, age checks, matching thresholds, reset, and no-result behavior work locally in the page.
+Try it online, or open `demo.html` locally. It embeds all 31 JSON book records and reproduces the rule flow in browser JavaScript. It is an interactive demonstration and does not run IDP. Preferences, exclusions, age checks, matching thresholds, reset, and no-result behavior work locally in the page.
 
 After changing a dataset, regenerate both the unified model facts and embedded demo catalog:
 
