@@ -32,8 +32,8 @@ def load_catalog() -> list[dict]:
     ids = [book["book_id"] for book in books]
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate book IDs found in database/books_*.json")
-    if len(books) != 31:
-        raise ValueError(f"Expected 31 books, found {len(books)}")
+    if len(books) != 37:
+        raise ValueError(f"Expected 37 books, found {len(books)}")
     return books
 
 
@@ -328,7 +328,7 @@ procedure main() {
     demo_path = ROOT / "demo.html"
     demo = demo_path.read_text(encoding="utf-8")
     payload = json.dumps(books, ensure_ascii=False, separators=(",", ":"))
-    demo, count = re.subn(r"const BOOKS = .*?;\nconst TAXONOMY=", f"const BOOKS = {payload};\nconst TAXONOMY=", demo, count=1, flags=re.DOTALL)
+    demo, count = re.subn(r"const BOOKS = .*?;(\s*const TAXONOMY\s*=)", lambda m: f"const BOOKS = {payload};{m.group(1)}", demo, count=1, flags=re.DOTALL)
     if count != 1:
         raise ValueError("demo.html is missing its BOOKS data assignment")
     demo_path.write_text(demo, encoding="utf-8")

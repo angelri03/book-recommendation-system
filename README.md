@@ -16,7 +16,7 @@ BookWise uses 36 logical rules divided into three parts:
 | Kabir | 13–24 | Language, reading level, book length, age suitability, content restrictions and format |
 | Arjun | 25–36 | User exclusions, mandatory criteria, matching thresholds, recommendations and explanations |
 
-The project contains a catalogue of 31 books and combines the three rule sections into one unified IDP3 model.
+The project contains a catalogue of 37 books and combines the three rule sections into one unified IDP3 model.
 
 ## 2. Project Structure
 
@@ -149,7 +149,7 @@ The book catalogue is stored in three JSON files:
 - `database/books_kabir.json`
 - `database/books_arjun.json`
 
-Together, they contain 31 unique book records.
+Together, they contain 37 unique book records.
 
 The datasets provide information such as:
 - Book title and author.
@@ -209,7 +209,7 @@ The repository includes:
 1. Formal First-Order Logic rule documentation.
 2. Individual IDP3 models for the three contributors.
 3. A unified IDP3 model containing all 36 rules.
-4. Book datasets containing 31 unique records.
+4. Book datasets containing 37 unique records.
 5. An interactive HTML/JavaScript browser demonstration.
 6. Test scenarios and execution output files.
 7. Project report and supporting documentation.

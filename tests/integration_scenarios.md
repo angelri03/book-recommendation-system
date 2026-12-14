@@ -1,10 +1,10 @@
 # BookWise unified integration scenarios
 
-These are expected outcomes from the integrated Rules 1–36 and the 31 JSON records. They are scenario specifications, not claims of IDP execution. User inputs use the app labels; the corresponding IDP vocabulary names are shown in parentheses where useful. A soft preference with no matching book is not itself a hard exclusion. The final recommendation threshold is at least two distinct matched criteria; a high match has four criteria, or three including a primary genre.
+These are expected outcomes from the integrated Rules 1–36 and the 37 JSON records. They are scenario specifications, not claims of IDP execution. User inputs use the app labels; the corresponding IDP vocabulary names are shown in parentheses where useful. A soft preference with no matching book is not itself a hard exclusion. The final recommendation threshold is at least two distinct matched criteria; a high match has four criteria, or three including a primary genre.
 
 ## Shared facts and conventions
 
-- Catalog: all 31 unique IDs `B001`–`B031` from `database/books_*.json`.
+- Catalog: all 37 unique IDs `B001`–`B037` from `database/books_*.json`.
 - Content tags: `Violence`, `StrongLanguage`, `Horror`.
 - Age groups: Under 12 (`Under12`), 12–15 (`To15`), 16–17 (`To17`), 18+ (`Adult18Plus`).
 - Each scenario replaces the user profile facts while retaining the book catalog facts.
@@ -68,7 +68,7 @@ These are expected outcomes from the integrated Rules 1–36 and the 31 JSON rec
 
 **Expected matching and suitability:** The preference matches are derived normally before final eligibility.
 
-**Expected exclusions:** Every book whose JSON `content_tags` contains Violence is excluded: B003, B006, B009, B018, B019, B022, B023, B026, B029, B030, and B031.
+**Expected exclusions:** Every book whose JSON `content_tags` contains Violence is excluded: B003, B006, B009, B018, B019, B022, B023, B026, B029, B030, B031, B034, B035, B036, and B037.
 
 **Expected recommendations:** Eligible matching titles such as B001 *Project Hail Mary* and B027 *The Martian* remain candidates; no Violence-tagged title can appear.
 
@@ -78,9 +78,9 @@ These are expected outcomes from the integrated Rules 1–36 and the 31 JSON rec
 
 **Expected matching and suitability:** Any matches are retained as evidence, but they do not cancel a content exclusion.
 
-**Expected exclusions:** B009 *Thirteen Reasons Why*, B014 *Brave New World*, B027 *The Martian*, and B031 *Of Mice and Men* are excluded by StrongLanguage tags in the source JSON.
+**Expected exclusions:** B009 *Thirteen Reasons Why*, B014 *Brave New World*, B027 *The Martian*, B031 *Of Mice and Men*, and B036 *To Kill a Mockingbird* are excluded by StrongLanguage tags in the source JSON.
 
-**Expected recommendations:** Eligible books that meet the minimum match count may be recommended; none of those four excluded books may appear.
+**Expected recommendations:** Eligible books that meet the minimum match count may be recommended; none of those five excluded books may appear.
 
 ### 8. Language preference mismatch
 

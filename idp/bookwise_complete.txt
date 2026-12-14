@@ -42,6 +42,7 @@ vocabulary V {
     ArtificialLife : Interest
     Biology : Interest
     Bullying : Interest
+    Childhood : Interest
     ClassStruggle : Interest
     Creativity : Interest
     Decadence : Interest
@@ -51,12 +52,17 @@ vocabulary V {
     Education : Interest
     Engineering : Interest
     Ethics : Interest
+    Family : Interest
     FirstContact : Interest
+    ForbiddenLove : Interest
     Friendship : Interest
     HumanNature : Interest
     Identity : Interest
     Imagination : Interest
+    Infidelity : Interest
+    Justice : Interest
     Loneliness : Interest
+    Loyalty : Interest
     Magic : Interest
     Melancholy : Interest
     MentalHealth : Interest
@@ -67,6 +73,7 @@ vocabulary V {
     Politics : Interest
     Psychology : Interest
     Purpose : Interest
+    Racism : Interest
     Relationships : Interest
     Science : Interest
     ScientificAmbition : Interest
@@ -86,13 +93,16 @@ vocabulary V {
     AldousHuxley : Author
     AndyWeir : Author
     AntoineDeSaintExupery : Author
+    ArtoPaasilinna : Author
     CharlesBaudelaire : Author
     DanielKahneman : Author
+    ErinHunter : Author
     ErnestHemingway : Author
     FrankHerbert : Author
     FriedrichEngels : Author
     FyodorDostoevsky : Author
     GeorgeOrwell : Author
+    HarperLee : Author
     JKRowling : Author
     JRRTolkien : Author
     JamesClear : Author
@@ -103,6 +113,7 @@ vocabulary V {
     JonKrakauer : Author
     JosteinGaarder : Author
     KarlMarx : Author
+    LeoTolstoy : Author
     MarcusAurelius : Author
     MaryShelley : Author
     OsamuDazai : Author
@@ -111,6 +122,8 @@ vocabulary V {
     RickRiordan : Author
     StephenHawking : Author
     StephenKing : Author
+    StephenieMeyer : Author
+    WilliamShakespeare : Author
     English : Language
     French : Language
     German : Language
@@ -213,10 +226,10 @@ vocabulary V {
 
 structure S : V {
     User = {User1}
-    Book = {B001; B002; B003; B004; B005; B006; B007; B008; B009; B010; B011; B012; B013; B014; B015; B016; B017; B018; B019; B020; B021; B022; B023; B024; B025; B026; B027; B028; B029; B030; B031}
+    Book = {B001; B002; B003; B004; B005; B006; B007; B008; B009; B010; B011; B012; B013; B014; B015; B016; B017; B018; B019; B020; B021; B022; B023; B024; B025; B026; B027; B028; B029; B030; B031; B032; B033; B034; B035; B036; B037}
     Genre = {Adventure; Classic; Dystopian; Fantasy; Fiction; Gothic; Horror; LiteraryFiction; Mystery; Nonfiction; Philosophical; Poetry; PoliticalFiction; Romance; Satire; ScienceFiction; Thriller; YoungAdult}
-    Interest = {Aesthetics; Alienation; AmericanDream; ArtificialLife; Biology; Bullying; ClassStruggle; Creativity; Decadence; Depression; Ecology; Economics; Education; Engineering; Ethics; FirstContact; Friendship; HumanNature; Identity; Imagination; Loneliness; Magic; Melancholy; MentalHealth; Mythology; Nature; Perseverance; PersonalGrowth; Politics; Psychology; Purpose; Relationships; Science; ScientificAmbition; SelfDiscovery; Society; Solitude; SpaceMission; Surveillance; Survival; Suspense; Technology; Totalitarianism; UnrequitedLove; UrbanLife; WritingAdvice}
-    Author = {AgathaChristie; AldousHuxley; AndyWeir; AntoineDeSaintExupery; CharlesBaudelaire; DanielKahneman; ErnestHemingway; FrankHerbert; FriedrichEngels; FyodorDostoevsky; GeorgeOrwell; JKRowling; JRRTolkien; JamesClear; JaneAusten; JayAsher; JohannWolfgangVonGoethe; JohnSteinbeck; JonKrakauer; JosteinGaarder; KarlMarx; MarcusAurelius; MaryShelley; OsamuDazai; PauloCoelho; RainerMariaRilke; RickRiordan; StephenHawking; StephenKing}
+    Interest = {Aesthetics; Alienation; AmericanDream; ArtificialLife; Biology; Bullying; Childhood; ClassStruggle; Creativity; Decadence; Depression; Ecology; Economics; Education; Engineering; Ethics; Family; FirstContact; ForbiddenLove; Friendship; HumanNature; Identity; Imagination; Infidelity; Justice; Loneliness; Loyalty; Magic; Melancholy; MentalHealth; Mythology; Nature; Perseverance; PersonalGrowth; Politics; Psychology; Purpose; Racism; Relationships; Science; ScientificAmbition; SelfDiscovery; Society; Solitude; SpaceMission; Surveillance; Survival; Suspense; Technology; Totalitarianism; UnrequitedLove; UrbanLife; WritingAdvice}
+    Author = {AgathaChristie; AldousHuxley; AndyWeir; AntoineDeSaintExupery; ArtoPaasilinna; CharlesBaudelaire; DanielKahneman; ErinHunter; ErnestHemingway; FrankHerbert; FriedrichEngels; FyodorDostoevsky; GeorgeOrwell; HarperLee; JKRowling; JRRTolkien; JamesClear; JaneAusten; JayAsher; JohannWolfgangVonGoethe; JohnSteinbeck; JonKrakauer; JosteinGaarder; KarlMarx; LeoTolstoy; MarcusAurelius; MaryShelley; OsamuDazai; PauloCoelho; RainerMariaRilke; RickRiordan; StephenHawking; StephenKing; StephenieMeyer; WilliamShakespeare}
     Language = {English; French; German; Hindi}
     ReadingLevel = {Advanced; Beginner; Intermediate}
     LengthCategory = {Long; Medium; Short}
@@ -251,6 +264,7 @@ structure S : V {
     ArtificialLife = ArtificialLife
     Biology = Biology
     Bullying = Bullying
+    Childhood = Childhood
     ClassStruggle = ClassStruggle
     Creativity = Creativity
     Decadence = Decadence
@@ -260,12 +274,17 @@ structure S : V {
     Education = Education
     Engineering = Engineering
     Ethics = Ethics
+    Family = Family
     FirstContact = FirstContact
+    ForbiddenLove = ForbiddenLove
     Friendship = Friendship
     HumanNature = HumanNature
     Identity = Identity
     Imagination = Imagination
+    Infidelity = Infidelity
+    Justice = Justice
     Loneliness = Loneliness
+    Loyalty = Loyalty
     Magic = Magic
     Melancholy = Melancholy
     MentalHealth = MentalHealth
@@ -276,6 +295,7 @@ structure S : V {
     Politics = Politics
     Psychology = Psychology
     Purpose = Purpose
+    Racism = Racism
     Relationships = Relationships
     Science = Science
     ScientificAmbition = ScientificAmbition
@@ -295,13 +315,16 @@ structure S : V {
     AldousHuxley = AldousHuxley
     AndyWeir = AndyWeir
     AntoineDeSaintExupery = AntoineDeSaintExupery
+    ArtoPaasilinna = ArtoPaasilinna
     CharlesBaudelaire = CharlesBaudelaire
     DanielKahneman = DanielKahneman
+    ErinHunter = ErinHunter
     ErnestHemingway = ErnestHemingway
     FrankHerbert = FrankHerbert
     FriedrichEngels = FriedrichEngels
     FyodorDostoevsky = FyodorDostoevsky
     GeorgeOrwell = GeorgeOrwell
+    HarperLee = HarperLee
     JKRowling = JKRowling
     JRRTolkien = JRRTolkien
     JamesClear = JamesClear
@@ -312,6 +335,7 @@ structure S : V {
     JonKrakauer = JonKrakauer
     JosteinGaarder = JosteinGaarder
     KarlMarx = KarlMarx
+    LeoTolstoy = LeoTolstoy
     MarcusAurelius = MarcusAurelius
     MaryShelley = MaryShelley
     OsamuDazai = OsamuDazai
@@ -320,6 +344,8 @@ structure S : V {
     RickRiordan = RickRiordan
     StephenHawking = StephenHawking
     StephenKing = StephenKing
+    StephenieMeyer = StephenieMeyer
+    WilliamShakespeare = WilliamShakespeare
     English = English
     French = French
     German = German
@@ -388,6 +414,21 @@ structure S : V {
         (B010,Philosophical);
         (B031,LiteraryFiction);
         (B031,Classic);
+        (B032,Classic);
+        (B032,Romance);
+        (B032,LiteraryFiction);
+        (B033,Satire);
+        (B033,Fiction);
+        (B034,Fantasy);
+        (B034,Adventure);
+        (B034,YoungAdult);
+        (B035,Romance);
+        (B035,Fantasy);
+        (B035,YoungAdult);
+        (B036,Classic);
+        (B036,LiteraryFiction);
+        (B037,Classic);
+        (B037,Romance);
         (B011,Philosophical);
         (B011,Fiction);
         (B012,Nonfiction);
@@ -465,6 +506,28 @@ structure S : V {
         (B031,Friendship);
         (B031,Loneliness);
         (B031,AmericanDream);
+        (B032,Relationships);
+        (B032,Society);
+        (B032,Infidelity);
+        (B032,Family);
+        (B033,Alienation);
+        (B033,Loneliness);
+        (B033,Nature);
+        (B033,Society);
+        (B034,Friendship);
+        (B034,Survival);
+        (B034,Nature);
+        (B034,Loyalty);
+        (B035,Relationships);
+        (B035,Identity);
+        (B035,ForbiddenLove);
+        (B036,Justice);
+        (B036,Racism);
+        (B036,Childhood);
+        (B036,Ethics);
+        (B037,ForbiddenLove);
+        (B037,Relationships);
+        (B037,Family);
         (B011,Ethics);
         (B011,HumanNature);
         (B011,Purpose);
@@ -537,6 +600,12 @@ structure S : V {
         (B010,KarlMarx);
         (B010,FriedrichEngels);
         (B031,JohnSteinbeck);
+        (B032,LeoTolstoy);
+        (B033,ArtoPaasilinna);
+        (B034,ErinHunter);
+        (B035,StephenieMeyer);
+        (B036,HarperLee);
+        (B037,WilliamShakespeare);
         (B011,JosteinGaarder);
         (B012,StephenHawking);
         (B013,DanielKahneman);
@@ -591,6 +660,24 @@ structure S : V {
         (B031,English);
         (B031,French);
         (B031,German);
+        (B032,English);
+        (B032,French);
+        (B032,German);
+        (B033,English);
+        (B033,French);
+        (B033,German);
+        (B034,English);
+        (B034,French);
+        (B034,German);
+        (B035,English);
+        (B035,French);
+        (B035,German);
+        (B036,English);
+        (B036,French);
+        (B036,German);
+        (B037,English);
+        (B037,French);
+        (B037,German);
         (B011,English);
         (B011,French);
         (B011,German);
@@ -665,6 +752,12 @@ structure S : V {
         (B009,Beginner);
         (B010,Intermediate);
         (B031,Intermediate);
+        (B032,Advanced);
+        (B033,Intermediate);
+        (B034,Beginner);
+        (B035,Beginner);
+        (B036,Intermediate);
+        (B037,Advanced);
         (B011,Intermediate);
         (B012,Advanced);
         (B013,Advanced);
@@ -697,6 +790,12 @@ structure S : V {
         (B009,Medium);
         (B010,Short);
         (B031,Short);
+        (B032,Long);
+        (B033,Medium);
+        (B034,Medium);
+        (B035,Long);
+        (B036,Medium);
+        (B037,Short);
         (B011,Long);
         (B012,Medium);
         (B013,Long);
@@ -750,6 +849,24 @@ structure S : V {
         (B031,Print);
         (B031,Ebook);
         (B031,Audiobook);
+        (B032,Print);
+        (B032,Ebook);
+        (B032,Audiobook);
+        (B033,Print);
+        (B033,Ebook);
+        (B033,Audiobook);
+        (B034,Print);
+        (B034,Ebook);
+        (B034,Audiobook);
+        (B035,Print);
+        (B035,Ebook);
+        (B035,Audiobook);
+        (B036,Print);
+        (B036,Ebook);
+        (B036,Audiobook);
+        (B037,Print);
+        (B037,Ebook);
+        (B037,Audiobook);
         (B011,Print);
         (B011,Ebook);
         (B011,Audiobook);
@@ -821,6 +938,12 @@ structure S : V {
         (B009,Age16Plus);
         (B010,Age12Plus);
         (B031,Age12Plus);
+        (B032,Age16Plus);
+        (B033,Age12Plus);
+        (B034,AllAges);
+        (B035,Age12Plus);
+        (B036,Age12Plus);
+        (B037,Age12Plus);
         (B011,Age12Plus);
         (B012,Age12Plus);
         (B013,Age16Plus);
@@ -849,6 +972,11 @@ structure S : V {
         (B009,StrongLanguageTag);
         (B031,ViolenceTag);
         (B031,StrongLanguageTag);
+        (B034,ViolenceTag);
+        (B035,ViolenceTag);
+        (B036,ViolenceTag);
+        (B036,StrongLanguageTag);
+        (B037,ViolenceTag);
         (B014,StrongLanguageTag);
         (B018,ViolenceTag);
         (B019,ViolenceTag);

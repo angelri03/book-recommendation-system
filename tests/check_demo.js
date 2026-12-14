@@ -27,7 +27,7 @@ const document = { getElementById:id=>elements.get(id)||new Element(id), createE
 const context={document,console};
 vm.createContext(context);
 vm.runInContext(`${script.replace('const rec=rows.filter', 'globalThis.__rows=rows; globalThis.__pref=p; const rec=rows.filter')}\nglobalThis.__bookCount = BOOKS.length;`,context);
-assert.equal(context.__bookCount,31,'all 31 catalog records are embedded');
+assert.equal(context.__bookCount,37,'all 37 catalog records are embedded');
 function choose(id,values){const e=elements.get(id);e.options.forEach(o=>o.selected=values.includes(o.value));}
 function grid(){return (elements.get('resultContent').innerHTML.match(/<article class="book-card">[\s\S]*?<\/article>/g)||[]).join('');}
 
@@ -80,4 +80,4 @@ elements.get('reset').handlers.click();
 assert.equal(elements.get('genres').selectedOptions.length,0,'reset clears genre selections');
 assert.equal(elements.get('contentChips').children.filter(e=>e.classList.contains('active')).length,0,'reset clears content chips');
 assert.equal(elements.get('age').value,'Adult18Plus','reset restores default age group');
-console.log('Demo checks passed: 31 books, matching, content and age exclusions, explanations, reset.');
+console.log('Demo checks passed: 37 books, matching, content and age exclusions, explanations, reset.');
