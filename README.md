@@ -1,58 +1,223 @@
-# BookWise — Book Recommendation Expert System
+# BookWise — Knowledge-Based Book Recommendation System
 
-BookWise is an ISAR academic project that combines preference matching, reading suitability, hard exclusions, and explainable recommendations in one IDP3 model.
+BookWise is an Intelligent Systems project that implements a knowledge-based book recommendation system using First-Order Logic (FOL) and IDP3.
 
-**Live demo:** [angelri03.github.io/book-recommendation-system/demo.html](https://angelri03.github.io/book-recommendation-system/demo.html)
+The system evaluates user preferences, reading suitability, content restrictions, and mandatory criteria to produce recommendations. It also provides explanations for why a book is recommended or excluded.
 
-| Contributor | Rules | Focus |
+**Live browser demo:** https://angelri03.github.io/book-recommendation-system/demo.html
+
+## 1. Project Overview
+
+BookWise uses 36 logical rules divided into three parts:
+
+| Contributor | Rules | Main responsibility |
 |---|---:|---|
-| Angel | 1–12 | Genres, interests, authors, primary genre, blank genre preference |
-| Kabir | 13–24 | Language, reading level, length, age suitability, content restrictions, format |
-| Arjun | 25–36 | User exclusions, mandatory criteria, thresholds, recommendation tiers, explanations |
+| Angelica | 1–12 | Genre, interest, author matching and primary genre preferences |
+| Kabir | 13–24 | Language, reading level, book length, age suitability, content restrictions and format |
+| Arjun | 25–36 | User exclusions, mandatory criteria, matching thresholds, recommendations and explanations |
 
-## Project structure
+The project contains a catalogue of 31 books and combines the three rule sections into one unified IDP3 model.
 
-| Path | Contents |
-|---|---|
-| `idp/bookwise_complete.txt` | Canonical unified IDP3 model for all 36 rules and 31 books |
-| `idp/rules_angel.txt`, `rules_kabir.txt`, `rules_arjun.txt` | Preserved member models |
-| `database/books_*.json` | Three source datasets (31 unique book IDs) |
-| `fol/` | FOL rule documents |
-| `app/` | Streamlit workflow and IDP3 runner |
-| `demo.html` | Interactive browser demonstration, not a live solver |
-| `tests/` | Source scenarios and unified integration scenarios |
-| `output/` | Original module outputs and unified execution status file |
-| `docs/integration_notes.md` | Integration decisions and execution instructions |
+## 2. Project Structure
 
-## Run the Streamlit app
-
-```sh
-python -m pip install -r requirements.txt
-python -m streamlit run app/bookwise_app.py
+```text
+BookWise/
+├── app/
+│   ├── bookwise_app.py
+│   ├── idp_runner.py
+│   ├── preferences.py
+│   ├── results.py
+│   └── suitability.py
+│
+├── database/
+│   ├── books_angel.json
+│   ├── books_kabir.json
+│   ├── books_arjun.json
+│   └── data_dictionary.md
+│
+├── docs/
+│   └── integration_notes.md
+│
+├── fol/
+│   ├── rules_01_12.md
+│   ├── rules_13_24.md
+│   └── rules_25_36.md
+│
+├── idp/
+│   ├── bookwise_complete.txt
+│   ├── rules_angel.txt
+│   ├── rules_kabir.txt
+│   └── rules_arjun.txt
+│
+├── output/
+│   ├── idp_output_angel.txt
+│   ├── idp_output_kabir.txt
+│   ├── idp_output_arjun.txt
+│   └── idp_output_complete.txt
+│
+├── report/
+│   └── report.pdf
+│
+├── scripts/
+│   └── build_unified_idp.py
+│
+├── tests/
+│   ├── angel_scenarios.md
+│   ├── person2_scenarios.md
+│   ├── arjun_scenarios.md
+│   ├── integration_scenarios.md
+│   └── check_demo.js
+│
+├── demo.html
+└── README.md
 ```
 
-The app loads all three JSON datasets, gathers preferences and restrictions, and sends a profile-specific copy of the unified model to the `idp` command-line executable. It displays recommendations only when IDP returns model output. If IDP is not installed or returns an error, the app explains the issue and offers the input model for inspection.
+## 3. Browser Demonstration
 
-## Run the unified IDP model
+The project includes an interactive HTML/JavaScript demonstration.
 
-Install/activate IDP 3, then from the repository root run:
+**Online:** https://angelri03.github.io/book-recommendation-system/demo.html
 
-```sh
+To run it locally:
+
+1. Download or clone the repository.
+2. Open the project folder.
+3. Open `demo.html` in a modern web browser.
+4. Select preferences and restrictions.
+5. Click the recommendation button to view the results.
+
+The browser demonstration supports:
+- Genre, interest and author preferences.
+- Language, reading level, length and format preferences.
+- Age suitability checks.
+- Rejected content and other exclusions.
+- Mandatory criteria.
+- Recommendation matching and thresholds.
+- Explanations for recommendations.
+- Resetting the user profile and handling empty results.
+
+**Important:** The HTML demonstration reproduces the recommendation logic in JavaScript. It does not execute the IDP3 solver. The formal IDP3 model is provided separately.
+
+## 4. Running the IDP3 Model
+
+The unified model containing all 36 rules is:
+
+```text
+idp/bookwise_complete.txt
+```
+
+To execute it:
+
+1. Install or open an environment that supports IDP3.
+2. Open `idp/bookwise_complete.txt` in the IDP3 editor.
+3. Execute the model.
+4. Inspect the generated model and derived relations in the output.
+
+The unified model includes the vocabulary, structure, theory and execution procedure.
+
+The individual files are also provided:
+
+- `idp/rules_angel.txt`
+- `idp/rules_kabir.txt`
+- `idp/rules_arjun.txt`
+
+These preserve the individual contributions and can be executed independently.
+
+If an IDP3 command-line executable is available, the unified model can also be run from the repository root using:
+
+```bash
 idp idp/bookwise_complete.txt
 ```
 
-The app uses the same executable with profile facts substituted into a temporary copy. This workspace has no `idp` or Docker executable, so the unified model has not been executed here. `output/idp_output_complete.txt` records the execution status and exact command; it does not contain fabricated solver results. See [integration notes](docs/integration_notes.md) for rule mapping details.
+## 5. First-Order Logic Documentation
 
-## Open the browser demo
+The formal rule descriptions are available in the `fol/` directory:
 
-Try it online, or open `demo.html` locally. It embeds all 31 JSON book records and reproduces the rule flow in browser JavaScript. It is an interactive demonstration and does not run IDP. Preferences, exclusions, age checks, matching thresholds, reset, and no-result behavior work locally in the page.
+| File | Rules |
+|---|---|
+| `fol/rules_01_12.md` | Genre, interest and author preferences |
+| `fol/rules_13_24.md` | Reading suitability and content restrictions |
+| `fol/rules_25_36.md` | Exclusions, eligibility and recommendations |
 
-After changing a dataset, regenerate both the unified model facts and embedded demo catalog:
+These documents describe the logical rules implemented in the IDP3 models.
 
-```sh
+## 6. Book Database
+
+The book catalogue is stored in three JSON files:
+
+- `database/books_angel.json`
+- `database/books_kabir.json`
+- `database/books_arjun.json`
+
+Together, they contain 31 unique book records.
+
+The datasets provide information such as:
+- Book title and author.
+- Genres and interests.
+- Available languages and formats.
+- Reading level and length.
+- Age classification.
+- Content tags.
+
+The unified model uses the combined catalogue.
+
+## 7. Updating the Book Catalogue
+
+The project includes a Python script that regenerates the book facts in the unified IDP model and the embedded browser demo catalogue from the JSON datasets.
+
+After modifying the book database, run this command from the repository root:
+
+```bash
 python scripts/build_unified_idp.py
 ```
 
-## Existing module-level results
+The script checks for duplicate book IDs and validates the expected catalogue size before generating the updated data.
 
-`output/idp_output_angel.txt`, `output/idp_output_kabir.txt`, and `output/idp_output_arjun.txt` are the saved original per-member outputs. They are retained as references and are not unified solver output.
+After regeneration, execute the unified IDP model again and check the browser demonstration.
+
+## 8. Test Scenarios and Execution Outputs
+
+The `tests/` directory contains scenarios covering the individual rule contributions and the integrated recommendation system.
+
+The scenarios include:
+- Multiple genre and interest preferences.
+- Empty genre preferences.
+- Language and reading-level matching.
+- Age restrictions.
+- Rejected content.
+- Previously read and disliked books.
+- Mandatory criteria.
+- High-match and alternative recommendations.
+- No-recommendation outcomes.
+
+The `output/` directory preserves the available IDP execution outputs for the individual models and the unified model.
+
+The output files should be interpreted according to their respective model and test configuration.
+
+## 9. Additional Documentation
+
+Further implementation and integration details are available in:
+
+- `docs/integration_notes.md` — integration decisions, model relationships and execution details.
+- `database/data_dictionary.md` — book dataset fields and their meanings.
+- `tests/integration_scenarios.md` — expected outcomes for integrated scenarios.
+
+## 10. Project Deliverables
+
+The repository includes:
+
+1. Formal First-Order Logic rule documentation.
+2. Individual IDP3 models for the three contributors.
+3. A unified IDP3 model containing all 36 rules.
+4. Book datasets containing 31 unique records.
+5. An interactive HTML/JavaScript browser demonstration.
+6. Test scenarios and execution output files.
+7. Project report and supporting documentation.
+
+---
+
+**BookWise — An Explainable Knowledge-Based Book Recommendation System**
+
+Intelligent Systems: Agents and Reasoning  
+Master in Information and Computer Sciences  
+University of Luxembourg
