@@ -1,0 +1,47 @@
+BookWise — Book Recommendation Expert System (ISAR Group Project)
+Team: Arjun Adhikari, Kabirahmed Hawawala, Angelica Rings
+=================================================================
+
+1. INTERACTIVE DEMO (FASTEST WAY TO VIEW)
+-----------------------------------------
+- Open `demo.html` directly in any web browser (no server or install needed), OR
+- Visit the hosted version: https://angelri03.github.io/book-recommendation-system/demo.html
+
+Optional Streamlit UI:
+  pip install streamlit
+  python -m streamlit run app/bookwise_app.py
+
+
+2. IDP 3 LOGICAL MODELS (36 RULES, 37 BOOKS)
+--------------------------------------------
+All IDP 3 models are located in the `idp/` folder:
+- `idp/bookwise_complete.txt` — Unified model combining all 36 rules and all 37 books (B001–B037).
+- `idp/rules_angel.txt`       — Module 1: Preference matching (Rules 1–12).
+- `idp/rules_kabir.txt`       — Module 2: Suitability & hard restrictions (Rules 13–24).
+- `idp/rules_arjun.txt`       — Module 3: Exclusions, thresholds & explanations (Rules 25–36).
+
+How to run any IDP file:
+- Online IDE: Paste the file into https://idp.cs.kuleuven.be/idp/ and click Run.
+- Local IDP 3:
+    idp idp/bookwise_complete.txt
+- Docker (macOS / Windows):
+    docker run --rm --platform linux/amd64 -v "$(pwd)/idp:/work" krrkul/idp3 idp /work/bookwise_complete.txt
+
+Saved solver outputs from IDP 3.7.1 are in `output/`:
+- `output/idp_output_complete.txt` (unified model output)
+- `output/idp_output_angel.txt`, `output/idp_output_kabir.txt`, `output/idp_output_arjun.txt`
+
+
+3. FOLDER STRUCTURE
+-------------------
+- `demo.html`          Interactive browser demo (37 books, 36 rules, live explanations)
+- `idp/`               Commented IDP 3 models (unified + per-member modules)
+- `output/`            Saved IDP 3.7.1 solver output text files
+- `database/`          37 book records (`books_angel.json`, `books_arjun.json`, `books_kabir.json`) and `data_dictionary.md`
+- `fol/`               Natural-language to FOL translations for Rules 1–36
+- `app/`               Streamlit web interface (`bookwise_app.py`, `preferences.py`, `suitability.py`, `results.py`)
+- `tests/`             Test scenarios and expected vs. verified outcomes
+- `report/report.pdf`  3-page project report + FOL specification + Appendices
+- `README.md`          Full technical documentation
+
+GitHub repository: https://github.com/angelri03/book-recommendation-system
