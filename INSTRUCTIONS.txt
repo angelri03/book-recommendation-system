@@ -41,7 +41,8 @@ Saved solver outputs from IDP 3.7.1 are in `output/`:
 - `fol/`               Natural-language to FOL translations for Rules 1–36
 - `app/`               Streamlit web interface (`bookwise_app.py`, `preferences.py`, `suitability.py`, `results.py`)
 - `tests/`             Test scenarios and expected vs. verified outcomes
-- `report/report.pdf`  3-page project report + FOL specification + Appendices
-- `README.md`          Full technical documentation
+- `report/group_2_report.pdf`  3-page project report + FOL specification + Appendices
+- `presentation/slides.pdf`    5-minute group presentation slides
+- `README.md`                  Full technical documentation
 
 GitHub repository: https://github.com/angelri03/book-recommendation-system
