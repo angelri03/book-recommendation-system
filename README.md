@@ -58,14 +58,14 @@ BookWise/
 │   └── idp_output_complete.txt
 │
 ├── report/
-│   └── report.pdf
+│   └── group_2_report.pdf
 │
 ├── scripts/
 │   └── build_unified_idp.py
 │
 ├── tests/
 │   ├── angel_scenarios.md
-│   ├── person2_scenarios.md
+│   ├── kabir_scenarios.md
 │   ├── arjun_scenarios.md
 │   ├── integration_scenarios.md
 │   └── check_demo.js
