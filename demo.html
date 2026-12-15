@@ -752,6 +752,7 @@
         transition: none !important
       }
     }
+
     .workspace {
       display: grid;
       grid-template-columns: minmax(270px, 300px) minmax(0, 1fr);
@@ -771,7 +772,7 @@
       margin-bottom: 0
     }
 
-    .workspace > section {
+    .workspace>section {
       margin-top: 0;
       padding-top: 0
     }
@@ -881,7 +882,6 @@
         padding-right: 0
       }
     }
-
   </style>
 </head>
 
@@ -905,123 +905,125 @@
   <div class="wrap">
     <main>
       <div class="workspace">
-      <div class="mini mini-top">
-        <div class="mini-shelf" id="miniShelf" aria-hidden="true"></div>
-        <div class="mini-count" id="shelfCount" role="status"></div>
-      </div>
-      <section id="preferences">
-        <div class="panel">
+        <div class="mini mini-top">
+          <div class="mini-shelf" id="miniShelf" aria-hidden="true"></div>
+          <div class="mini-count" id="shelfCount" role="status"></div>
+        </div>
+        <section id="preferences">
+          <div class="panel">
+            <div class="head">
+              <div>
+                <h2>What sounds like you?</h2>
+              </div>
+              <p>Toggle options to filter live. Hard restrictions always apply.</p>
+            </div>
+            <div class="row">
+              <div><span class="lbl" id="l-genres">Genres</span><span class="cnt" id="c-genres"></span>
+                <p class="help">Leave blank for no genre preference.</p>
+              </div>
+              <div class="picker" id="genres" role="group" aria-labelledby="l-genres"></div>
+            </div>
+            <div class="row">
+              <div><span class="lbl" id="l-interests">Interests and topics</span><span class="cnt"
+                  id="c-interests"></span>
+                <p class="help">Search or browse topics. Broad topics also match related themes.</p>
+              </div>
+              <div class="picker" id="interests" role="group" aria-labelledby="l-interests"></div>
+            </div>
+            <div class="row">
+              <div><span class="lbl" id="l-authors">Preferred authors</span><span class="cnt" id="c-authors"></span>
+                <p class="help">Search or browse authors.</p>
+              </div>
+              <div class="picker" id="authors" role="group" aria-labelledby="l-authors"></div>
+            </div>
+            <div class="row">
+              <div><span class="lbl" id="l-languages">Languages</span><span class="cnt" id="c-languages"></span></div>
+              <div class="chips" id="languages" role="group" aria-labelledby="l-languages"></div>
+            </div>
+            <div class="row">
+              <div><span class="lbl" id="l-level">Reading level</span><span class="cnt" id="c-level"></span></div>
+              <div class="chips" id="level" role="group" aria-labelledby="l-level"></div>
+            </div>
+            <div class="row">
+              <div><span class="lbl" id="l-lengths">Book length</span><span class="cnt" id="c-lengths"></span></div>
+              <div class="chips" id="lengths" role="group" aria-labelledby="l-lengths"></div>
+            </div>
+            <div class="row">
+              <div><span class="lbl" id="l-formats">Available format</span><span class="cnt" id="c-formats"></span>
+              </div>
+              <div class="chips" id="formats" role="group" aria-labelledby="l-formats"></div>
+            </div>
+            <div class="row">
+              <div><span class="lbl" id="l-age">Age group</span></div>
+              <div class="chips" id="age" role="group" aria-labelledby="l-age"></div>
+            </div>
+            <div class="row">
+              <div><span class="lbl" id="l-rejects">Exclude content</span>
+                <p class="help">Any selected tag removes a book.</p>
+              </div>
+              <div class="chips" id="rejects" role="group" aria-labelledby="l-rejects"></div>
+            </div>
+            <details class="adv">
+              <summary>More controls: primary genre, exclusions (Rules 25–28), and mandatory criteria</summary>
+              <div class="row" style="border-bottom:0">
+                <div><label class="lbl" for="primary">Primary genre</label></div>
+                <div><select id="primary">
+                    <option value="">None</option>
+                  </select></div>
+              </div>
+              <div class="row" style="border-bottom:0;padding-top:0">
+                <div><span class="lbl" id="l-mandatory">Must match (Rule 29)</span><span class="cnt"
+                    id="c-mandatory"></span>
+                  <p class="help">Every selected criterion must match.</p>
+                </div>
+                <div class="picker" id="mandatory" role="group" aria-labelledby="l-mandatory"></div>
+              </div>
+              <div class="row" style="border-bottom:0;padding-top:0">
+                <div><span class="lbl" id="l-readBooks">Already read (Rule 25)</span><span class="cnt"
+                    id="c-readBooks"></span>
+                  <p class="help">Previously read books are excluded (ExcludedByRead).</p>
+                </div>
+                <div class="picker" id="readBooks" role="group" aria-labelledby="l-readBooks"></div>
+              </div>
+              <div class="row" style="border-bottom:0;padding-top:0">
+                <div><span class="lbl" id="l-dislikedBooks">Disliked books (Rule 26)</span><span class="cnt"
+                    id="c-dislikedBooks"></span>
+                  <p class="help">Explicitly disliked books are excluded (ExcludedByDislikedBook).</p>
+                </div>
+                <div class="picker" id="dislikedBooks" role="group" aria-labelledby="l-dislikedBooks"></div>
+              </div>
+              <div class="row" style="border-bottom:0;padding-top:0">
+                <div><span class="lbl" id="l-dislikedGenres">Disliked genres (Rule 27)</span><span class="cnt"
+                    id="c-dislikedGenres"></span>
+                  <p class="help">Books in any rejected genre are excluded (ExcludedByGenre).</p>
+                </div>
+                <div class="picker" id="dislikedGenres" role="group" aria-labelledby="l-dislikedGenres"></div>
+              </div>
+              <div class="row" style="border-bottom:0;padding-top:0">
+                <div><span class="lbl" id="l-excludedAuthors">Excluded authors (Rule 28)</span><span class="cnt"
+                    id="c-excludedAuthors"></span>
+                  <p class="help">Books by any excluded author are excluded (ExcludedByAuthor).</p>
+                </div>
+                <div class="picker" id="excludedAuthors" role="group" aria-labelledby="l-excludedAuthors"></div>
+              </div>
+            </details>
+            <div class="actions"><button class="btn" id="discover">Show my books</button><button class="btn ghost"
+                id="reset">Clear all</button><span class="help">Starter choices are filled in. The rule engine runs in
+                this page.</span></div>
+          </div>
+        </section>
+
+        <section id="results">
           <div class="head">
             <div>
-              <h2>What sounds like you?</h2>
+              <h2>Books that fit</h2>
             </div>
-            <p>Toggle options to filter live. Hard restrictions always apply.</p>
+            <p>Each recommendation lists the criteria it matched and why it made the list.</p>
           </div>
-          <div class="row">
-            <div><span class="lbl" id="l-genres">Genres</span><span class="cnt" id="c-genres"></span>
-              <p class="help">Leave blank for no genre preference.</p>
-            </div>
-            <div class="picker" id="genres" role="group" aria-labelledby="l-genres"></div>
+          <div id="resultContent">
+            <div class="status">Choose your preferences and select "Show my books" to see your recommendations.</div>
           </div>
-          <div class="row">
-            <div><span class="lbl" id="l-interests">Interests and topics</span><span class="cnt"
-                id="c-interests"></span>
-              <p class="help">Search or browse topics. Broad topics also match related themes.</p>
-            </div>
-            <div class="picker" id="interests" role="group" aria-labelledby="l-interests"></div>
-          </div>
-          <div class="row">
-            <div><span class="lbl" id="l-authors">Preferred authors</span><span class="cnt" id="c-authors"></span>
-              <p class="help">Search or browse authors.</p>
-            </div>
-            <div class="picker" id="authors" role="group" aria-labelledby="l-authors"></div>
-          </div>
-          <div class="row">
-            <div><span class="lbl" id="l-languages">Languages</span><span class="cnt" id="c-languages"></span></div>
-            <div class="chips" id="languages" role="group" aria-labelledby="l-languages"></div>
-          </div>
-          <div class="row">
-            <div><span class="lbl" id="l-level">Reading level</span><span class="cnt" id="c-level"></span></div>
-            <div class="chips" id="level" role="group" aria-labelledby="l-level"></div>
-          </div>
-          <div class="row">
-            <div><span class="lbl" id="l-lengths">Book length</span><span class="cnt" id="c-lengths"></span></div>
-            <div class="chips" id="lengths" role="group" aria-labelledby="l-lengths"></div>
-          </div>
-          <div class="row">
-            <div><span class="lbl" id="l-formats">Available format</span><span class="cnt" id="c-formats"></span></div>
-            <div class="chips" id="formats" role="group" aria-labelledby="l-formats"></div>
-          </div>
-          <div class="row">
-            <div><span class="lbl" id="l-age">Age group</span></div>
-            <div class="chips" id="age" role="group" aria-labelledby="l-age"></div>
-          </div>
-          <div class="row">
-            <div><span class="lbl" id="l-rejects">Exclude content</span>
-              <p class="help">Any selected tag removes a book.</p>
-            </div>
-            <div class="chips" id="rejects" role="group" aria-labelledby="l-rejects"></div>
-          </div>
-          <details class="adv">
-            <summary>More controls: primary genre, exclusions (Rules 25–28), and mandatory criteria</summary>
-            <div class="row" style="border-bottom:0">
-              <div><label class="lbl" for="primary">Primary genre</label></div>
-              <div><select id="primary">
-                  <option value="">None</option>
-                </select></div>
-            </div>
-            <div class="row" style="border-bottom:0;padding-top:0">
-              <div><span class="lbl" id="l-mandatory">Must match (Rule 29)</span><span class="cnt" id="c-mandatory"></span>
-                <p class="help">Every selected criterion must match.</p>
-              </div>
-              <div class="picker" id="mandatory" role="group" aria-labelledby="l-mandatory"></div>
-            </div>
-            <div class="row" style="border-bottom:0;padding-top:0">
-              <div><span class="lbl" id="l-readBooks">Already read (Rule 25)</span><span class="cnt"
-                  id="c-readBooks"></span>
-                <p class="help">Previously read books are excluded (ExcludedByRead).</p>
-              </div>
-              <div class="picker" id="readBooks" role="group" aria-labelledby="l-readBooks"></div>
-            </div>
-            <div class="row" style="border-bottom:0;padding-top:0">
-              <div><span class="lbl" id="l-dislikedBooks">Disliked books (Rule 26)</span><span class="cnt"
-                  id="c-dislikedBooks"></span>
-                <p class="help">Explicitly disliked books are excluded (ExcludedByDislikedBook).</p>
-              </div>
-              <div class="picker" id="dislikedBooks" role="group" aria-labelledby="l-dislikedBooks"></div>
-            </div>
-            <div class="row" style="border-bottom:0;padding-top:0">
-              <div><span class="lbl" id="l-dislikedGenres">Disliked genres (Rule 27)</span><span class="cnt"
-                  id="c-dislikedGenres"></span>
-                <p class="help">Books in any rejected genre are excluded (ExcludedByGenre).</p>
-              </div>
-              <div class="picker" id="dislikedGenres" role="group" aria-labelledby="l-dislikedGenres"></div>
-            </div>
-            <div class="row" style="border-bottom:0;padding-top:0">
-              <div><span class="lbl" id="l-excludedAuthors">Excluded authors (Rule 28)</span><span class="cnt"
-                  id="c-excludedAuthors"></span>
-                <p class="help">Books by any excluded author are excluded (ExcludedByAuthor).</p>
-              </div>
-              <div class="picker" id="excludedAuthors" role="group" aria-labelledby="l-excludedAuthors"></div>
-            </div>
-          </details>
-          <div class="actions"><button class="btn" id="discover">Show my books</button><button class="btn ghost"
-              id="reset">Clear all</button><span class="help">Starter choices are filled in. The rule engine runs in
-              this page.</span></div>
-        </div>
-      </section>
-
-      <section id="results">
-        <div class="head">
-          <div>
-            <h2>Books that fit</h2>
-          </div>
-          <p>Each recommendation lists the criteria it matched and why it made the list.</p>
-        </div>
-        <div id="resultContent">
-          <div class="status">Choose your preferences and select "Show my books" to see your recommendations.</div>
-        </div>
-      </section>
+        </section>
       </div>
 
       <section>
