@@ -327,10 +327,12 @@
 
     select {
       font: inherit;
-      padding: 8px 10px;
+      padding: 8px 34px 8px 10px;
       border: 1px solid #c3cbd7;
       border-radius: 4px;
-      background: #fff;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%234b5563' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 12px center;
+      appearance: none;
+      -webkit-appearance: none;
       min-width: 220px
     }
 
@@ -831,7 +833,7 @@
             <div class="chips" id="rejects" role="group" aria-labelledby="l-rejects"></div>
           </div>
           <details class="adv">
-            <summary>More controls: primary genre and mandatory criteria</summary>
+            <summary>More controls: primary genre, exclusions (Rules 25–28), and mandatory criteria</summary>
             <div class="row" style="border-bottom:0">
               <div><label class="lbl" for="primary">Primary genre</label></div>
               <div><select id="primary">
@@ -839,10 +841,34 @@
                 </select></div>
             </div>
             <div class="row" style="border-bottom:0;padding-top:0">
-              <div><span class="lbl" id="l-mandatory">Must match</span>
+              <div><span class="lbl" id="l-mandatory">Must match (Rule 29)</span>
                 <p class="help">Every selected criterion must match.</p>
               </div>
               <div class="chips" id="mandatory" role="group" aria-labelledby="l-mandatory"></div>
+            </div>
+            <div class="row" style="border-bottom:0;padding-top:0">
+              <div><span class="lbl" id="l-readBooks">Already read (Rule 25)</span><span class="cnt" id="c-readBooks"></span>
+                <p class="help">Previously read books are excluded (ExcludedByRead).</p>
+              </div>
+              <div class="picker" id="readBooks" role="group" aria-labelledby="l-readBooks"></div>
+            </div>
+            <div class="row" style="border-bottom:0;padding-top:0">
+              <div><span class="lbl" id="l-dislikedBooks">Disliked books (Rule 26)</span><span class="cnt" id="c-dislikedBooks"></span>
+                <p class="help">Explicitly disliked books are excluded (ExcludedByDislikedBook).</p>
+              </div>
+              <div class="picker" id="dislikedBooks" role="group" aria-labelledby="l-dislikedBooks"></div>
+            </div>
+            <div class="row" style="border-bottom:0;padding-top:0">
+              <div><span class="lbl" id="l-dislikedGenres">Disliked genres (Rule 27)</span><span class="cnt" id="c-dislikedGenres"></span>
+                <p class="help">Books in any rejected genre are excluded (ExcludedByGenre).</p>
+              </div>
+              <div class="picker" id="dislikedGenres" role="group" aria-labelledby="l-dislikedGenres"></div>
+            </div>
+            <div class="row" style="border-bottom:0;padding-top:0">
+              <div><span class="lbl" id="l-excludedAuthors">Excluded authors (Rule 28)</span><span class="cnt" id="c-excludedAuthors"></span>
+                <p class="help">Books by any excluded author are excluded (ExcludedByAuthor).</p>
+              </div>
+              <div class="picker" id="excludedAuthors" role="group" aria-labelledby="l-excludedAuthors"></div>
             </div>
           </details>
           <div class="actions"><button class="btn" id="discover">Show my books</button><button class="btn ghost"
@@ -1000,32 +1026,80 @@
       RENDER[id] = render; render();
     }
     function evaluate() {
-      const p = { genres: selected('genres'), primary: $('primary').value, interests: selected('interests'), authors: selected('authors'), languages: selected('languages'), level: selected('level')[0] || '', lengths: selected('lengths'), formats: selected('formats'), age: selected('age')[0] || 'Adult18Plus', rejects: selected('rejects'), mandatory: selected('mandatory') };
+      const p = {
+        genres: selected('genres'),
+        primary: $('primary').value,
+        interests: selected('interests'),
+        authors: selected('authors'),
+        languages: selected('languages'),
+        level: selected('level')[0] || '',
+        lengths: selected('lengths'),
+        formats: selected('formats'),
+        age: selected('age')[0] || 'Adult18Plus',
+        rejects: selected('rejects'),
+        mandatory: selected('mandatory'),
+        readBooks: selected('readBooks'),
+        dislikedBooks: selected('dislikedBooks'),
+        dislikedGenres: selected('dislikedGenres'),
+        excludedAuthors: selected('excludedAuthors')
+      };
       const excluded = new Map(), mandatoryFails = new Map(), rows = [];
       for (const b of BOOKS) {
-        const genre = p.genres.length === 0 || b.genres.some(x => p.genres.includes(x));
+        const matchedGenres = b.genres.filter(x => p.genres.includes(x));
+        const genre = matchedGenres.length > 0;
+        const genreSatisfied = p.genres.length === 0 || genre;
         const primaryMatch = !!p.primary && b.genres.includes(p.primary);
-        const interest = p.interests.some(i => b.interests.includes(i) || (TAXONOMY[i] || []).some(t => b.interests.includes(t)));
-        const author = b.authors.some(x => p.authors.includes(x));
-        const language = b.languages.some(x => p.languages.includes(x));
+        const matchedInterests = p.interests.filter(i => b.interests.includes(i) || (TAXONOMY[i] || []).some(t => b.interests.includes(t)));
+        const interest = matchedInterests.length > 0;
+        const matchedAuthors = b.authors.filter(x => p.authors.includes(x));
+        const author = matchedAuthors.length > 0;
+        const matchedLangs = b.languages.filter(x => p.languages.includes(x));
+        const language = matchedLangs.length > 0;
         const level = !!p.level && b.reading_level === p.level;
         const length = p.lengths.includes(b.length);
-        const format = b.formats.some(x => p.formats.includes(x));
+        const matchedFormats = b.formats.filter(x => p.formats.includes(x));
+        const format = matchedFormats.length > 0;
+
         const matches = { 'Genre': genre, 'Interest / topic': interest, 'Author': author, 'Language': language, 'Reading level': level, 'Book length': length, 'Format': format };
         const why = Object.keys(matches).filter(k => matches[k]);
+        const rules = [];
+        if (genre) rules.push(`R1 GenreMatch(${matchedGenres.join(', ')})`);
+        if (primaryMatch) rules.push(`R3 PrimaryGenreMatch(${p.primary})`);
+        if (p.genres.length === 0) rules.push('R12 GenreSatisfied (no genre preference)');
+        if (interest) {
+          const rNum = matchedInterests.includes('Technology') ? 'R5/R7' : matchedInterests.includes('Education') ? 'R5/R8' : 'R5';
+          rules.push(`${rNum} InterestMatch(${matchedInterests.join(', ')})`);
+        }
+        if (author) rules.push(`R9 AuthorMatch(${matchedAuthors.join(', ')})`);
+        if (language) rules.push(`R13 LanguageMatch(${matchedLangs.join(', ')})`);
+        if (level) rules.push(`R15 LevelMatch(${b.reading_level})`);
+        if (length) rules.push(`R18 LengthMatch(${b.length})`);
+        if (format) rules.push(`R24 FormatMatch(${matchedFormats.join(', ')})`);
+
         const ageClass = { 'All ages': 'AllAges', '12+': 'Age12Plus', '16+': 'Age16Plus', '18+': 'Age18Plus' }[b.age_suitability];
         const blocked = [];
-        if (!(AGES[ageClass] || []).includes(p.age)) blocked.push('Age limit: ' + b.age_suitability);
+        if (p.readBooks.includes(b.title)) blocked.push('R25 ExcludedByRead');
+        if (p.dislikedBooks.includes(b.title)) blocked.push('R26 ExcludedByDislikedBook');
+        const badGenres = b.genres.filter(g => p.dislikedGenres.includes(g));
+        if (badGenres.length) blocked.push(`R27 ExcludedByGenre(${badGenres.join(', ')})`);
+        const badAuthors = b.authors.filter(a => p.excludedAuthors.includes(a));
+        if (badAuthors.length) blocked.push(`R28 ExcludedByAuthor(${badAuthors.join(', ')})`);
+        if (!(AGES[ageClass] || []).includes(p.age)) blocked.push(`R21 ~AgeSuitable(${b.age_suitability})`);
         const tags = p.rejects.filter(t => b.content_tags.includes(t));
-        if (tags.length) blocked.push('Content: ' + tags.join(', '));
+        if (tags.length) blocked.push(`R23 ContentExcluded(${tags.join(', ')})`);
         if (blocked.length) excluded.set(b.book_id, blocked);
-        const mandatoryOk = p.mandatory.every(k => matches[k]);
+
+        const mandatoryOk = p.mandatory.every(k => k === 'Genre' ? genreSatisfied : matches[k]);
         const eligible = !blocked.length && mandatoryOk;
         const count = why.length;
-        rows.push({ b, why, count, primaryMatch, eligible, mandatoryOk, isHigh: eligible && (count >= 4 || (count >= 3 && primaryMatch)) });
+        rows.push({ b, why, rules, count, primaryMatch, eligible, mandatoryOk, isHigh: eligible && (count >= 4 || (count >= 3 && primaryMatch)) });
       }
       const high = rows.filter(x => x.isHigh).map(x => x.b.book_id);
-      for (const x of rows) { if (!x.mandatoryOk && !excluded.has(x.b.book_id)) mandatoryFails.set(x.b.book_id, p.mandatory.filter(k => !x.why.includes(k))) }
+      for (const x of rows) {
+        if (!x.mandatoryOk && !excluded.has(x.b.book_id)) {
+          mandatoryFails.set(x.b.book_id, p.mandatory.filter(k => !(k === 'Genre' ? (p.genres.length === 0 || x.why.includes('Genre')) : x.why.includes(k))).map(k => `R29 ~MandatorySatisfied(${k})`));
+        }
+      }
       const rec = rows.filter(x => x.eligible && x.count >= 2 && (x.isHigh || high.length === 0));
       return { rec, high, excluded, mandatoryFails };
     }
@@ -1046,18 +1120,24 @@
       const byId = Object.fromEntries(BOOKS.map(b => [b.book_id, b]));
       const details = (m, label) => m.size ? `<details class="more"><summary>${label} (${m.size})</summary><ul>${[...m].map(([id, w]) => `<li><strong>${esc(byId[id].title)}</strong>: ${esc(w.join('; '))}</li>`).join('')}</ul></details>` : '';
       const out = $('resultContent');
-      if (!rec.length) { out.innerHTML = `<div class="status empty"><strong>No suitable books found.</strong> Try relaxing a preference or mandatory criterion. Age and content exclusions stay in effect.</div>${details(excluded, 'Books excluded by age or content')}${details(mandatoryFails, 'Books that failed mandatory criteria')}`; return }
+      if (!rec.length) { out.innerHTML = `<div class="status empty"><strong>No suitable books found (R36 NoRecommendation).</strong> Try relaxing a preference or mandatory criterion. Hard exclusions (Rules 21, 23, 25–28) stay in effect.</div>${details(excluded, 'Excluded books (Rules 21, 23, 25–28)')}${details(mandatoryFails, 'Failed mandatory criteria (Rule 29)')}`; return }
       const mode = high.length ? 'strong match' : 'alternative';
-      out.innerHTML = `<div class="status"><strong>${rec.length} ${mode} ${rec.length === 1 ? 'book' : 'books'}.</strong> ${high.length ? 'These meet the strong-match threshold.' : 'No book reached the strong-match threshold, so books with at least two matches are shown.'} ${excluded.size ? excluded.size + ' removed by age or content limits.' : ''}</div>
-  <div class="results-grid">${rec.map(({ b, why, count }) => { const strong = high.includes(b.book_id); return `<article class="book" style="--c:${color(b)}"><h3>${esc(b.title)}</h3><div class="author">${esc(b.authors.join(', '))}</div><span class="tier${strong ? '' : ' alt'}">${strong ? 'Strong match' : 'Alternative'}, ${count} criteria</span><div class="meta">${b.genres.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div><div class="meta">${[b.reading_level, b.length, b.age_suitability, ...b.languages, ...b.formats].map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div><div class="reason"><strong>Why this book:</strong> ${why.map(esc).join(', ')}</div>${b.content_tags.length ? `<div class="note">Content tags: ${b.content_tags.map(esc).join(', ')}</div>` : ''}</article>` }).join('')}</div>${details(excluded, 'Books excluded by age or content')}${details(mandatoryFails, 'Books that failed mandatory criteria')}`;
+      const tierRule = high.length ? 'R33 HighMatchRecommendation' : 'R34 AlternativeRecommendation';
+      out.innerHTML = `<div class="status"><strong>${rec.length} ${mode} ${rec.length === 1 ? 'book' : 'books'} (${tierRule}).</strong> ${high.length ? 'These meet the high-match threshold (≥4 criteria, or ≥3 with primary genre).' : 'No book reached the high-match threshold, so eligible books with ≥2 matches are shown.'} ${excluded.size ? excluded.size + ' excluded by hard constraints.' : ''}</div>
+  <div class="results-grid">${rec.map(({ b, why, rules, count }) => { const strong = high.includes(b.book_id); return `<article class="book" style="--c:${color(b)}"><h3>${esc(b.title)}</h3><div class="author">${esc(b.authors.join(', '))}</div><span class="tier${strong ? '' : ' alt'}">${strong ? 'R33 HighMatchRecommendation' : 'R34 AlternativeRecommendation'} · MatchCount=${count}</span><div class="meta">${b.genres.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div><div class="meta">${[b.reading_level, b.length, b.age_suitability, ...b.languages, ...b.formats].map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div><div class="reason"><strong>R35 RecommendationReason (${why.length}):</strong> ${rules.map(r => `<span class="tag">${esc(r)}</span>`).join(' ')}</div>${b.content_tags.length ? `<div class="note">Content tags: ${b.content_tags.map(esc).join(', ')}</div>` : ''}</article>` }).join('')}</div>${details(excluded, 'Excluded books (Rules 21, 23, 25–28)')}${details(mandatoryFails, 'Failed mandatory criteria (Rule 29)')}`;
     }
     function starter() { pick('genres', ['Science Fiction']); pick('interests', ['Technology']); pick('languages', ['English']); pick('formats', ['Print']); pick('level', ['Intermediate']); pick('lengths', ['Long']); pick('age', ['Adult18Plus']); paintShelf() }
-    function reset() { ['genres', 'interests', 'authors', 'languages', 'level', 'lengths', 'formats', 'rejects', 'mandatory'].forEach(id => pick(id, [])); pick('age', ['Adult18Plus']); $('primary').value = ''; paintShelf(); $('resultContent').innerHTML = '<div class="status">Choose your preferences and select "Show my books" to see your recommendations.</div>' }
+    function reset() { ['genres', 'interests', 'authors', 'languages', 'level', 'lengths', 'formats', 'rejects', 'mandatory', 'readBooks', 'dislikedBooks', 'dislikedGenres', 'excludedAuthors'].forEach(id => pick(id, [])); pick('age', ['Adult18Plus']); $('primary').value = ''; paintShelf(); $('resultContent').innerHTML = '<div class="status">Choose your preferences and select "Show my books" to see your recommendations.</div>' }
     function init() {
+      const titles = BOOKS.map(b => b.title).sort();
       chips('genres', vals('genres'));
       picker('interests', [...new Set([...vals('interests'), ...Object.keys(TAXONOMY)])], topBy('interests', 8, Object.keys(TAXONOMY)), 'topics');
       picker('authors', vals('authors'), topBy('authors', 8), 'authors'); chips('languages', vals('languages')); chips('level', ['Beginner', 'Intermediate', 'Advanced']);
       chips('lengths', ['Short', 'Medium', 'Long']); chips('formats', vals('formats')); chips('age', AGE_OPTIONS); chips('rejects', REJECTS, 'exclude'); chips('mandatory', criteria);
+      picker('readBooks', titles, [], 'books');
+      picker('dislikedBooks', titles, [], 'books');
+      picker('dislikedGenres', vals('genres'), [], 'genres');
+      picker('excludedAuthors', vals('authors'), [], 'authors');
       vals('genres').forEach(g => { const o = document.createElement('option'); o.value = g; o.textContent = g; $('primary').append(o) });
       $('primary').addEventListener('change', paintShelf);
       buildShelf(); buildMini(); starter();
