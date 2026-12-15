@@ -339,5 +339,201 @@
       "Ebook",
       "Audiobook"
     ]
+  },
+  {
+    "book_id": "B032",
+    "title": "Anna Karenina",
+    "authors": [
+      "Leo Tolstoy"
+    ],
+    "genres": [
+      "Classic",
+      "Romance",
+      "Literary Fiction"
+    ],
+    "interests": [
+      "Relationships",
+      "Society",
+      "Infidelity",
+      "Family"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Advanced",
+    "length": "Long",
+    "age_suitability": "16+",
+    "content_tags": [],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B033",
+    "title": "Ulvova mylläri (The Howling Miller)",
+    "authors": [
+      "Arto Paasilinna"
+    ],
+    "genres": [
+      "Satire",
+      "Fiction"
+    ],
+    "interests": [
+      "Alienation",
+      "Loneliness",
+      "Nature",
+      "Society"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Medium",
+    "age_suitability": "12+",
+    "content_tags": [],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B034",
+    "title": "Warriors: Into the Wild",
+    "authors": [
+      "Erin Hunter"
+    ],
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "Young Adult"
+    ],
+    "interests": [
+      "Friendship",
+      "Survival",
+      "Nature",
+      "Loyalty"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Beginner",
+    "length": "Medium",
+    "age_suitability": "All ages",
+    "content_tags": [
+      "Violence"
+    ],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B035",
+    "title": "Twilight",
+    "authors": [
+      "Stephenie Meyer"
+    ],
+    "genres": [
+      "Romance",
+      "Fantasy",
+      "Young Adult"
+    ],
+    "interests": [
+      "Relationships",
+      "Identity",
+      "Forbidden Love"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Beginner",
+    "length": "Long",
+    "age_suitability": "12+",
+    "content_tags": [
+      "Violence"
+    ],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B036",
+    "title": "To Kill a Mockingbird",
+    "authors": [
+      "Harper Lee"
+    ],
+    "genres": [
+      "Classic",
+      "Literary Fiction"
+    ],
+    "interests": [
+      "Justice",
+      "Racism",
+      "Childhood",
+      "Ethics"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Intermediate",
+    "length": "Medium",
+    "age_suitability": "12+",
+    "content_tags": [
+      "Violence",
+      "StrongLanguage"
+    ],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
+  },
+  {
+    "book_id": "B037",
+    "title": "Romeo and Juliet",
+    "authors": [
+      "William Shakespeare"
+    ],
+    "genres": [
+      "Classic",
+      "Romance"
+    ],
+    "interests": [
+      "Forbidden Love",
+      "Relationships",
+      "Family"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "reading_level": "Advanced",
+    "length": "Short",
+    "age_suitability": "12+",
+    "content_tags": [
+      "Violence"
+    ],
+    "formats": [
+      "Print",
+      "Ebook",
+      "Audiobook"
+    ]
   }
 ]

@@ -8,7 +8,7 @@ The original modules use the symbol `Horror` both for a genre and for a content 
 
 Rule 12 is carried forward through `GenreSatisfied` when forming `CriterionMatched(...,GenreCrit)`. A blank genre preference therefore satisfies that preference criterion, as specified by Angel; it does not by itself meet the two-criterion recommendation threshold.
 
-The structure contains a single placeholder user (`User1`) and all 31 books. The Streamlit app substitutes profile facts into a temporary copy and executes `idp` when available. It does not calculate recommendations in Python. If IDP is absent, the app explains that and offers the generated input file.
+The structure contains a single placeholder user (`User1`) and all 37 books. The Streamlit app substitutes profile facts into a temporary copy and executes `idp` when available. It does not calculate recommendations in Python. If IDP is absent, the app explains that and offers the generated input file.
 
 ## IDP execution
 
@@ -22,7 +22,7 @@ The model uses `modelexpand(T, S)` to complete the derived predicates and print 
 
 ## Browser demonstration
 
-`demo.html` embeds the 31 JSON records and reproduces the rule flow in JavaScript for an offline-capable browser demo. It is not a live IDP solver. Its preference evidence, age classes, content tags, thresholds, and exclusions follow the unified model, with the same category meanings. `scripts/build_unified_idp.py` refreshes the embedded catalog from JSON.
+`demo.html` embeds the 37 JSON records and reproduces the rule flow in JavaScript for an offline-capable browser demo. It is not a live IDP solver. Its preference evidence, age classes, content tags, thresholds, and exclusions follow the unified model, with the same category meanings. `scripts/build_unified_idp.py` refreshes the embedded catalog from JSON.
 
 Run the lightweight JavaScript/DOM interaction checks from PowerShell with `Get-Content tests/check_demo.js -Raw | node -`. They cover all age groups, the three content exclusions, preference changes, explanatory output, the empty-result message, and reset. This is a scripted DOM harness; it does not replace a visual check in a full browser.
 
@@ -32,4 +32,4 @@ Run with `python -m pip install -r requirements.txt` and `python -m streamlit ru
 
 ## Data validation
 
-Book IDs are expected to remain disjoint. The generator rejects duplicate IDs and a catalog count other than 31. Age groups follow the unified vocabulary (`Under12`, `To15`, `To17`, `Adult18Plus`). The source individual IDP outputs and rule files are preserved.
+Book IDs are expected to remain disjoint. The generator rejects duplicate IDs and a catalog count other than 37. Age groups follow the unified vocabulary (`Under12`, `To15`, `To17`, `Adult18Plus`). The source individual IDP outputs and rule files are preserved.
