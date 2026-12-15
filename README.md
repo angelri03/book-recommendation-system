@@ -1,5 +1,7 @@
 # BookWise — Knowledge-Based Book Recommendation System
 
+**Group 2:** Arjun Adhikari, Kabirahmed Hawawala, Angelica Rings
+
 BookWise is an Intelligent Systems project that implements a knowledge-based book recommendation system using First-Order Logic (FOL) and IDP3.
 
 The system evaluates user preferences, reading suitability, content restrictions, and mandatory criteria to produce recommendations. It also provides explanations for why a book is recommended or excluded.

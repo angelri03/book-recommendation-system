@@ -1,4 +1,5 @@
 // BookWise unified IDP3 model — Rules 1–36.
+// Team (Group 2): Arjun Adhikari, Kabirahmed Hawawala, Angelica Rings.
 // Book facts are generated from database/books_*.json by scripts/build_unified_idp.py.
 // User fact assignments below are the runtime input surface used by the Streamlit app.
 
